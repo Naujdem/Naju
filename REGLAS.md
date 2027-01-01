@@ -18,7 +18,17 @@ Tablero de 10 x 10. Flota: champán (5 casillas), planchón (4), lancha (3), cha
 Todos corren a la vez. Tocar para saltar, deslizar hacia abajo para agacharse. La velocidad aumenta. Al chocar, quedas fuera. Gana el último en pie.
 
 ## Espantada (tipo Uno)
-7 cartas por jugador. Se tira una que coincida en color o figura con la de la mesa; si no se puede, se roba una. Hay cartas de espantos para saltar turno, invertir, hacer robar y cambiar de color. Al quedar con una carta hay que avisar. Gana quien se quede sin cartas.
+108 cartas en cuatro colores (Maíz, Guacamaya, Selva y Río) y 7 por jugador. Se tira una que coincida en color o figura con la de la mesa; si no se tiene o no se quiere, se roba una, y si sirve se puede tirar de una vez.
+
+| Carta | Efecto |
+|---|---|
+| La Llorona | Salta el turno del siguiente |
+| La Patasola | Cambia el sentido (de a dos, salta) |
+| El Mohán | El siguiente roba 2 y pierde el turno |
+| El Duende | Comodín: pide color |
+| La Madremonte | Comodín: pide color, el siguiente roba 4 y pierde el turno |
+
+Al quedar con una carta hay que marcar "¡Una!" antes de tirar; si no, se roban 2. Los castigos no se acumulan. Gana quien se quede sin cartas.
 
 ## Naipe
 Una sola máquina en la sala. Al entrar se elige el juego: 51, continental o tute. Sin apuestas. Las reglas de cada uno se escriben en la etapa 5.

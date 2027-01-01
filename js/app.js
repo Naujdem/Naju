@@ -5,6 +5,7 @@ import { sonar } from './sonido.js';
 import { montarHockey } from './hockey.js';
 import { montarReflejos } from './reflejos.js';
 import { montarHuye } from './huye.js';
+import { montarEspantada } from './espantada.js';
 import { montarNaval } from './naval.js';
 import { montarCuatro } from './cuatro.js';
 import { montarMemoria } from './memoria.js';
@@ -33,7 +34,7 @@ const cabecera = titulo => `<header><button class="volver" data-a="volver" aria-
 
 // Cada juego listo se monta en su propia pantalla y devuelve cómo desmontarlo.
 const juntos = crearJuntos({ estado, guardar, sonido, vibrar, avatar, esc, cabecera: t => cabecera(t) });
-const MONTAR = { hockey: montarHockey, reflejos: montarReflejos, huye: montarHuye, naval: montarNaval, cuatro: montarCuatro, memoria: montarMemoria, juntos: raiz => juntos.montar(raiz) };
+const MONTAR = { hockey: montarHockey, reflejos: montarReflejos, huye: montarHuye, espantada: montarEspantada, naval: montarNaval, cuatro: montarCuatro, memoria: montarMemoria, juntos: raiz => juntos.montar(raiz) };
 let desmontar = null;
 
 const PANTALLAS = {

@@ -10,13 +10,15 @@ import { memoria } from './memoria-logica.js';
 import { crearMemoria } from './memoria.js';
 import { hockey } from './hockey-red-logica.js';
 import { crearHockeyRed } from './hockey-red.js';
+import { espantada } from './espantada-logica.js';
+import { crearEspantada } from './espantada.js';
 import { crearLobby } from './lobby.js';
 import { parear } from './qr.js';
 
 // Los juegos que ya se pueden jugar entre celulares.
-export const EN_RED = { naval, hockey, cuatro, memoria };
-const PANTALLA = { naval: crearNaval, cuatro: crearCuatro, memoria: crearMemoria };
-const NOMBRES = { naval: 'Batalla naval', hockey: 'Hockey de aire', cuatro: 'Cuatro en línea', memoria: 'Memoria' };
+export const EN_RED = { naval, hockey, cuatro, memoria, espantada };
+const PANTALLA = { naval: crearNaval, cuatro: crearCuatro, memoria: crearMemoria, espantada: crearEspantada };
+const NOMBRES = { naval: 'Batalla naval', hockey: 'Hockey de aire', cuatro: 'Cuatro en línea', memoria: 'Memoria', espantada: 'Espantada' };
 
 export function crearJuntos(app) {
   const { estado, guardar, sonido, vibrar, esc, avatar } = app;

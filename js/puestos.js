@@ -3,14 +3,14 @@ import * as D from './datos.js';
 
 const EXTRA = [{ nombre: 'Jugador 3', color: '#ffe14d' }, { nombre: 'Jugador 4', color: '#6dff8b' }];
 
-export function selector(ultimo) {
+export function selector(ultimo, nota = 'Pongan el celular en la mesa.') {
   const opcion = (clave, valor) => `<button data-r="${clave}" data-v="${valor}" aria-pressed="${ultimo[clave] === valor}">${valor}</button>`;
   const ia = ultimo.puestos - ultimo.personas;
   return `<h3>¿Cuántos puestos?</h3>
     <div class="fila">${[2, 3, 4].map(n => opcion('puestos', n)).join('')}</div>
     <h3>¿Cuántas personas?</h3>
     <div class="fila">${Array.from({ length: ultimo.puestos }, (_, i) => opcion('personas', i + 1)).join('')}</div>
-    <p class="nota">${ia ? `La IA ocupa ${ia === 1 ? 'un puesto' : `${ia} puestos`}. ` : ''}Pongan el celular en la mesa.</p>
+    <p class="nota">${ia ? `La IA ocupa ${ia === 1 ? 'un puesto' : `${ia} puestos`}. ` : ''}${nota}</p>
     <button class="principal" data-r="jugar">¡A jugar!</button>`;
 }
 
