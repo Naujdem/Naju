@@ -1,7 +1,7 @@
 // Deja Naju guardada en el celular para jugar sin datos (igual que en Candileja).
 // Con internet trae la versión nueva; sin internet (o si tarda mucho) usa la guardada.
 // Al cambiar cualquier archivo, sube este número.
-const CACHE = 'naju-v5';
+const CACHE = 'naju-v6';
 const ARCHIVOS = [
   './',
   'index.html',
@@ -18,6 +18,8 @@ const ARCHIVOS = [
   'js/naval.js',
   'js/cuatro-logica.js',
   'js/cuatro.js',
+  'js/memoria-logica.js',
+  'js/memoria.js',
   'js/qr.js',
   'js/lobby.js',
   'js/juntos.js',
