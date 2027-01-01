@@ -13,8 +13,8 @@ test('guarda y recupera; un dato dañado no rompe la app', () => {
   D.guardar(a, e);
   assert.equal(D.cargar(a).resultados.length, 1);
   a.setItem(D.CLAVE, '{roto');
-  assert.deepEqual(D.cargar(a), D.inicial());
-  assert.deepEqual(D.cargar(null), D.inicial());
+  assert.equal(D.cargar(a).resultados.length, 0);
+  assert.equal(D.cargar(null).perfiles.length, 2);
 });
 
 test('marcador de pareja: terceros e IA no suman', () => {

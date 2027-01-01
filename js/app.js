@@ -3,12 +3,15 @@ import { JUEGOS } from './juegos.js';
 import { avatar, icono } from './arte.js';
 import { sonar } from './sonido.js';
 import { montarHockey } from './hockey.js';
+import { montarNaval } from './naval.js';
+import { crearJuntos } from './juntos.js';
 
 const app = document.querySelector('#app');
 const modal = document.querySelector('#modal');
 const almacen = (() => { try { return localStorage; } catch { return null; } })();
 const estado = D.cargar(almacen);
 const guardar = () => D.guardar(almacen, estado);
+guardar(); // deja fijo el identificador de este celular
 const esc = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 let instalar = null; // aviso de instalación que ofrece el navegador
 let editando = null; // perfil abierto en el formulario
@@ -25,7 +28,8 @@ const jugador = (id, extra = '') => {
 const cabecera = titulo => `<header><button class="volver" data-a="volver" aria-label="Volver">◀</button><h2>${titulo}</h2></header>`;
 
 // Cada juego listo se monta en su propia pantalla y devuelve cómo desmontarlo.
-const MONTAR = { hockey: montarHockey };
+const juntos = crearJuntos({ estado, guardar, sonido, vibrar, avatar, esc, cabecera: t => cabecera(t) });
+const MONTAR = { hockey: montarHockey, naval: montarNaval, juntos: raiz => juntos.montar(raiz) };
 let desmontar = null;
 
 const PANTALLAS = {
@@ -40,6 +44,7 @@ const PANTALLAS = {
           <div class="pantalla">${icono(j.id)}</div><span>${j.nombre}</span>${j.listo ? '' : '<em>Pronto</em>'}
         </button>`).join('')}
       </div>
+      <button class="juntos-boton" data-a="ir" data-v="juntos">${juntos.conectado() ? 'Volver a la sala conectada' : 'Jugar juntos'}</button>
       <nav>
         <button data-a="ir" data-v="perfiles">Perfiles</button>
         <button data-a="ir" data-v="ajustes">Ajustes</button>
@@ -97,7 +102,20 @@ function pintar() {
   desmontar?.();
   desmontar = null;
   const v = vista();
-  if (v in MONTAR) desmontar = MONTAR[v](app, { estado, guardar, sonido, vibrar, avatar, esc, cabecera: cabecera(JUEGOS.find(j => j.id === v).nombre) });
+  if (v in MONTAR) {
+    const yo = D.perfil(estado, estado.yo) ?? D.perfil(estado, estado.pareja[0]);
+    desmontar = MONTAR[v](app, {
+      estado, guardar, sonido, vibrar, avatar, esc,
+      cabecera: cabecera(JUEGOS.find(j => j.id === v)?.nombre ?? ''), miNombre: yo.nombre,
+      // Contra la IA queda en el historial, pero no suma al marcador de pareja.
+      alTerminarIA(juego, gane, partida) {
+        if (estado.resultados.some(r => r.partida === partida)) return;
+        D.registrar(estado, { juego, jugadores: [yo.id, 'ia'], ganador: gane ? yo.id : 'ia' });
+        estado.resultados.at(-1).partida = partida;
+        guardar();
+      },
+    });
+  }
   else app.innerHTML = PANTALLAS[v]();
 }
 
@@ -134,9 +152,21 @@ const ACCIONES = {
   ir: v => { location.hash = v; },
   volver: () => { location.hash = ''; },
   cerrar,
+  solo: v => { location.hash = v; },
+  lejos: v => { cerrar(); juntos.crearDistancia(v); },
+  cerca: v => { cerrar(); juntos.invitarCerca(v); },
   maquina(id) {
     const j = JUEGOS.find(x => x.id === id);
     sonido('encender'); vibrar(30);
+    if (j.listo && id === 'naval') {
+      // Conectados ya, se va directo a la sala.
+      if (juntos.conectado()) { location.hash = 'juntos'; return; }
+      return abrir(`<div class="pantalla grande" style="--c:${j.color}">${icono(j.id)}</div><h2>${j.nombre}</h2><p>${j.texto}</p>
+        <button class="principal" data-a="solo" data-v="naval">Contra la IA</button>
+        <button data-a="lejos" data-v="naval">Invitar a distancia</button>
+        <button data-a="cerca" data-v="naval">Invitar cerca (QR)</button>
+        <button data-a="cerrar">Cerrar</button>`);
+    }
     if (j.listo) { location.hash = id; return; }
     abrir(`<div class="pantalla grande" style="--c:${j.color}">${icono(j.id)}</div><h2>${j.nombre}</h2>
       <p>${j.texto}</p><p class="nota">${quienes(j)} · ${j.ia ? 'con IA' : 'solo personas'}</p>

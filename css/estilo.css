@@ -72,3 +72,39 @@ button[aria-pressed="true"] { border-color: #ffe14d; box-shadow: 0 0 10px #ffe14
 .velo { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; background: #05030ccc; }
 .velo[hidden] { display: none; }
 .girado { rotate: 180deg; display: flex; flex-direction: column; gap: 12px; }
+
+button:disabled { opacity: .45; cursor: default; }
+.juntos, .partida, .naval { display: flex; flex-direction: column; gap: 12px; }
+.juntos-boton { background: #123f52; border-color: #35e0ff; font-weight: 700; }
+.fila input { flex: 2; width: auto; min-width: 0; text-transform: uppercase; }
+.codigo { font: 32px Pixel, monospace; color: #ffe14d; letter-spacing: 4px; }
+.apagado { opacity: .4; }
+.tarjeta { background: #2d1d57; border: 2px solid #5a3fa0; border-radius: 10px; padding: 8px; }
+.amigo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px; background: #1c1138; border-radius: 10px; text-align: left; }
+.amigo > div:nth-child(2) { display: flex; flex-direction: column; }
+.amigo .fila { width: 100%; }
+.amigo .fila button { font-size: 13px; padding: 8px; }
+.invitacion { position: fixed; left: 12px; right: 12px; top: calc(12px + env(safe-area-inset-top)); z-index: 3; display: flex; align-items: center; gap: 8px; padding: 10px; background: #1c1138; border: 2px solid #ffe14d; border-radius: 12px; }
+.invitacion[hidden] { display: none; }
+.invitacion span { flex: 1; }
+.capa-qr { position: fixed; z-index: 2; overflow-y: auto; }
+.qr { width: 100%; max-width: 300px; margin: 0 auto; image-rendering: pixelated; background: #fff; border-radius: 8px; }
+.visor { width: 100%; aspect-ratio: 1; object-fit: cover; background: #000; border-radius: 8px; }
+textarea { width: 100%; background: #0b0718; color: #f3f0ff; border: 1px solid #5a3fa0; font-size: 10px; }
+.mar { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; width: 100%; max-width: 380px; margin: 0 auto; padding: 4px; background: #0b2a4a; border-radius: 8px; }
+.mar button { aspect-ratio: 1; min-height: 0; padding: 0; border: 0; border-radius: 3px; background: #13487a; opacity: 1; transform: none; display: grid; place-items: center; }
+.mar.activo button[data-n] { background: #1a62a3; }
+.mar .barco { background: #a8743f; border-radius: 0; }
+.mar .barco.h.popa { border-radius: 10px 0 0 10px; }
+.mar .barco.h.proa { border-radius: 0 10px 10px 0; }
+.mar .barco.v.popa { border-radius: 10px 10px 0 0; }
+.mar .barco.v.proa { border-radius: 0 0 10px 10px; }
+.mar .elegido { background: #ffe14d; }
+.mar .agua::after { content: ''; width: 30%; aspect-ratio: 1; border-radius: 50%; background: #bfe6ff; }
+.mar .tocado::after { content: '✕'; color: #fff; font-weight: 700; line-height: 1; }
+.mar .tocado { background: #e0562f; }
+.mar .hundido { background: #6d1f2c; }
+.mar .hundido::after { content: '✕'; color: #ffb0a0; font-weight: 700; line-height: 1; }
+.mar .ultimo { outline: 2px solid #ffe14d; }
+.mar.propio { max-width: 220px; }
+.mar.propio .tocado::after { font-size: 10px; }

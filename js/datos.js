@@ -12,6 +12,11 @@ export const inicial = () => ({
   pareja: ['p1', 'p2'],
   resultados: [],
   ajustes: { sonido: true, vibrar: true, animaciones: true },
+  // Para jugar entre celulares.
+  idCel: Math.random().toString(36).slice(2, 12),
+  yo: 'p1',
+  amigos: {},
+  parejaAmigo: '',
 });
 
 export function cargar(almacen) {
@@ -78,4 +83,33 @@ export function marcador(e, [a, b] = e.pareja) {
     (m.porJuego[r.juego] ??= { a: 0, b: 0, empates: 0 })[lado]++;
   }
   return m;
+}
+
+// Amigos: se agregan solos al jugar juntos. Devuelve true si era nuevo o cambió.
+export function agregarAmigo(e, { id, nombre, avatar, color }) {
+  nombre = limpiar(nombre);
+  if (!id || id === e.idCel || !nombre || !AVATARES.includes(avatar) || !COLORES.includes(color)) return false;
+  const a = e.amigos[id];
+  if (a && a.nombre === nombre && a.avatar === avatar && a.color === color) return false;
+  e.amigos[id] = { ganadas: 0, perdidas: 0, ...a, nombre, avatar, color };
+  return true;
+}
+export function olvidarAmigo(e, id) {
+  delete e.amigos[id];
+  if (e.parejaAmigo === id) e.parejaAmigo = '';
+}
+
+// Resultado de una partida entre celulares. Solo suma al marcador de pareja si el amigo es la pareja
+// y en este celular juega alguien de ella.
+export function anotarRemoto(e, { juego, partida, miId, amigo, gane }) {
+  const a = e.amigos[amigo];
+  if (!a || !partida || a.ultima === partida) return false;
+  a.ultima = partida;
+  a[gane ? 'ganadas' : 'perdidas']++;
+  const lado = e.pareja.indexOf(miId);
+  if (e.parejaAmigo === amigo && lado >= 0) {
+    const otro = e.pareja[1 - lado];
+    registrar(e, { juego, jugadores: [miId, otro], ganador: gane ? miId : otro });
+  }
+  return true;
 }

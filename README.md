@@ -35,7 +35,7 @@ Sala de minijuegos retro para jugar en el celular, pensada sobre todo para dos p
 - [ ] **0. Diseño:** nombre, estilo, repo y reglas ([REGLAS.md](REGLAS.md))
 - [ ] **1. Base:** menú, perfiles, marcador de pareja, ajustes, instalable
 - [ ] **2. Un solo celular** (hockey hecho, falta probarlo en celulares): hockey de aire, duelo de reflejos, cuatro en línea
-- [ ] **3. Conexión (hasta 4, un celular de anfitrión):** QR sin datos y online con código, probada con batalla naval
+- [ ] **3. Conexión (hasta 4, un celular de anfitrión):** QR sin datos y online con código, probada con batalla naval (hecha, falta probarla en celulares)
 - [ ] **4. Huye de la Candileja**
 - [ ] **5. Cartas:** Espantada y naipe
 - [ ] **6. Tablero:** dominó, Parqués, memoria
@@ -47,6 +47,12 @@ Cada juego se termina y se prueba en celulares reales antes de pasar al siguient
 ## Se reutiliza de Candileja
 
 Conexión por QR, online con código, lista de amigos, instalación como app, ajustes, sonidos y logros. La conexión de Candileja es para dos; aquí hay que ampliarla a cuatro.
+
+## Jugar juntos
+
+`js/sala.js` lleva la sala y no sabe cómo viajan los mensajes (`js/transporte.js`: Supabase o WebRTC). Para sumar un juego por turnos, darle `{ minimo, maximo, nuevo, aplicar, vista }` y registrarlo en `EN_RED` (`js/juntos.js`).
+
+A distancia usa el mismo proyecto de Supabase que Candileja, con canales `naju-…`.
 
 ## Probar
 
