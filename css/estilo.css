@@ -108,3 +108,18 @@ textarea { width: 100%; background: #0b0718; color: #f3f0ff; border: 1px solid #
 .mar .ultimo { outline: 2px solid #ffe14d; }
 .mar.propio { max-width: 220px; }
 .mar.propio .tocado::after { font-size: 10px; }
+
+.cuatro { display: flex; flex-direction: column; gap: 12px; }
+.turnos { display: flex; justify-content: center; gap: 12px; }
+.turnos span { display: flex; align-items: center; gap: 6px; padding: 4px 10px; border: 2px solid transparent; border-radius: 10px; }
+.turnos .toca { border-color: #ffe14d; }
+.turnos .arepa { width: 22px; }
+.arepa { display: block; aspect-ratio: 1; border-radius: 50%; border: 2px solid #00000055; }
+.arepa.a0 { background: radial-gradient(circle at 35% 35%, #fffdf2, #eed9a0); }
+.arepa.a1 { background: radial-gradient(circle at 35% 35%, #ffb24a, #d9600f); }
+.arepas { display: grid; grid-template-columns: repeat(7, 1fr); width: 100%; max-width: 400px; margin: 0 auto; padding: 6px; background: #3a2470; border: 2px solid #ff8a3d; border-radius: 12px; }
+.arepas button { aspect-ratio: 1; min-height: 0; padding: 3px; border: 0; border-radius: 0; background: none; opacity: 1; transform: none; }
+.arepas i { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; background-color: #0b0718; }
+.arepas .gana { box-shadow: 0 0 0 3px #6dff8b, 0 0 12px #6dff8b; }
+.arepas .cae { animation: caer .3s ease-in; }
+@keyframes caer { from { translate: 0 -200% } }
