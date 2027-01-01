@@ -6,7 +6,7 @@ Primera propuesta, pendiente de revisión. Los números se pueden ajustar al pro
 Un celular, un jugador en cada extremo. Cada uno arrastra su mazo y mete el disco en el arco rival. Gana quien llegue primero a 7 goles.
 
 ## Duelo de reflejos
-La pantalla se divide en zonas. Cuando aparece el espanto, el primero en tocar su zona gana el punto. Tocar antes resta uno. Gana quien llegue a 5.
+La pantalla se divide en zonas. Cuando aparece el espanto, el primero en tocar su zona gana el punto. Tocar antes resta uno y deja fuera de esa ronda. De 2 a 4 puestos; la IA ocupa los vacíos. Gana quien llegue a 5.
 
 ## Cuatro en línea
 Tablero de 7 columnas por 6 filas, con arepas como fichas. Por turnos se deja caer una. Gana quien alinee cuatro.

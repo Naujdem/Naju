@@ -133,3 +133,19 @@ textarea { width: 100%; background: #0b0718; color: #f3f0ff; border: 1px solid #
 .cartas .avatar { width: 100%; height: 100%; }
 .cartas .gira { animation: girar .25s ease-out; }
 @keyframes girar { from { scale: 0 1 } }
+
+.duelo { position: fixed; inset: 0; display: grid; gap: 4px; grid-template: 1fr 1fr / 1fr 1fr; background: #120b26; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); touch-action: none; user-select: none; -webkit-user-select: none; }
+.duelo .zona { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-width: 0; border-color: var(--c); background: #0b0718; color: var(--c); transform: none; touch-action: none; }
+.duelo.z2 .zona, .duelo.z3 .zona:first-child { grid-column: 1 / -1; }
+.duelo .zona.girada { rotate: 180deg; }
+.duelo .zona span { font-weight: 700; }
+.duelo .zona b { font: 40px Pixel, monospace; }
+.duelo .zona em { font: 11px Pixel, monospace; min-height: 16px; color: #f3f0ff; }
+.duelo.ya .zona:not(.fuera) { background: #3a2470; box-shadow: inset 0 0 40px var(--c); }
+.duelo .zona.gana { background: var(--c); color: #120b26; }
+.duelo .zona.gana em { color: #120b26; }
+.duelo .zona.fuera { opacity: .4; }
+.duelo .espanto { position: absolute; left: 50%; top: 50%; translate: -50% -50%; color: #ff5a36; background: #120b26; border-radius: 50%; padding: 14px; pointer-events: none; animation: encender .15s ease-out; }
+.duelo .espanto[hidden] { display: none; }
+.duelo .espanto .icono { display: block; width: 88px; height: 88px; }
+.duelo .pausa { position: absolute; right: 6px; top: 50%; translate: 0 -50%; width: 46px; opacity: .8; font-weight: 700; }
