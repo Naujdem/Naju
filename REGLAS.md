@@ -21,7 +21,7 @@ Todos corren a la vez. Tocar para saltar, deslizar hacia abajo para agacharse. L
 7 cartas por jugador. Se tira una que coincida en color o figura con la de la mesa; si no se puede, se roba una. Hay cartas de espantos para saltar turno, invertir, hacer robar y cambiar de color. Al quedar con una carta hay que avisar. Gana quien se quede sin cartas.
 
 ## Naipe
-Por elegir: 51, continental o tute. Sin apuestas.
+Una sola máquina en la sala. Al entrar se elige el juego: 51, continental o tute. Sin apuestas. Las reglas de cada uno se escriben en la etapa 5.
 
 ## Dominó
 28 fichas, 7 por jugador. Con dos o tres jugadores, las sobrantes forman el pozo. Gana quien se quede sin fichas o, si se cierra, quien tenga menos puntos.

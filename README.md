@@ -20,7 +20,7 @@ Sala de minijuegos retro para jugar en el celular, pensada sobre todo para dos p
 | Batalla naval | 2 | Sí |
 | Huye de la Candileja | 2 a 4 | Sí |
 | Espantada (tipo Uno) | 2 a 4 | Sí |
-| Naipe | 2 a 4 | Sí |
+| Naipe (51, continental, tute) | 2 a 4 | Sí |
 | Dominó | 2 a 4 | Sí |
 | Parqués | 2 a 4 | Sí |
 | Memoria | 2 a 4 | Sí |
