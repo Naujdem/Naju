@@ -14,13 +14,15 @@ import { espantada } from './espantada-logica.js';
 import { crearEspantada } from './espantada.js';
 import { naipe } from './naipe51-logica.js';
 import { crearNaipe } from './naipe.js';
+import { continental } from './continental-logica.js';
+import { crearContinental } from './continental.js';
 import { crearLobby } from './lobby.js';
 import { parear } from './qr.js';
 
 // Los juegos que ya se pueden jugar entre celulares.
-export const EN_RED = { naval, hockey, cuatro, memoria, espantada, naipe };
-const PANTALLA = { naval: crearNaval, cuatro: crearCuatro, memoria: crearMemoria, espantada: crearEspantada, naipe: crearNaipe };
-const NOMBRES = { naval: 'Batalla naval', hockey: 'Hockey de aire', cuatro: 'Cuatro en línea', memoria: 'Memoria', espantada: 'Espantada', naipe: 'Naipe: 51' };
+export const EN_RED = { naval, hockey, cuatro, memoria, espantada, naipe, continental };
+const PANTALLA = { naval: crearNaval, cuatro: crearCuatro, memoria: crearMemoria, espantada: crearEspantada, naipe: crearNaipe, continental: crearContinental };
+const NOMBRES = { naval: 'Batalla naval', hockey: 'Hockey de aire', cuatro: 'Cuatro en línea', memoria: 'Memoria', espantada: 'Espantada', naipe: 'Naipe: 51', continental: 'Continental' };
 
 export function crearJuntos(app) {
   const { estado, guardar, sonido, vibrar, esc, avatar } = app;
@@ -55,7 +57,7 @@ export function crearJuntos(app) {
     const v = s.vista;
     if (!v || v.fase !== 'fin' || s.jugadores.length !== 2) return; // con 3 o 4 no hay marcador de pareja
     const otro = s.jugadores[1 - v.yo];
-    if (D.anotarRemoto(estado, { juego: s.juego, partida: v.id, miId: miPerfil().id, amigo: otro, gane: v.ganador === null ? null : v.ganador === v.yo })) guardar();
+    if (D.anotarRemoto(estado, { juego: s.juego === 'continental' ? 'naipe' : s.juego, partida: v.id, miId: miPerfil().id, amigo: otro, gane: v.ganador === null ? null : v.ganador === v.yo })) guardar();
   }
 
   function abrir(nuevoTipo, anfitrion, cod = '') {

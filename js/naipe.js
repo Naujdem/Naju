@@ -1,13 +1,9 @@
-// La máquina "Naipe". Por ahora trae el 51; continental y tute llegan después.
+// La máquina "Naipe": se elige el juego. Aquí está la pantalla del 51.
 import * as N from './naipe51-logica.js';
+import * as C from './continental-logica.js';
+import { carta, mini, ordenar } from './carta.js';
+import { crearContinental } from './continental.js';
 import { montarMesaDeCartas } from './mesa.js';
-
-const ROJO = p => p === 1 || p === 3;
-
-function carta(c, extra = '', atributos = '') {
-  const dentro = c.v === 0 ? '<b>★</b><i>comodín</i>' : `<b>${N.figura(c.v)}</b><i>${N.PALOS[c.p]}</i>`;
-  return `<button class="fr ${c.v === 0 ? 'joker' : ROJO(c.p) ? 'roja' : ''} ${extra}" ${atributos} aria-label="${N.nombreCarta(c)}">${dentro}</button>`;
-}
 
 export function crearNaipe(nodo, { nombres, hacer, sonido, vibrar, esc }) {
   let v = null, visto = '', elegidas = [], grupos = [], porPalo = true, partida = '';
@@ -42,8 +38,7 @@ export function crearNaipe(nodo, { nombres, hacer, sonido, vibrar, esc }) {
     const debe = jugar && v.cogida !== null && !bajado;
     const titulo = fin ? (v.ganador === null ? '¡Empate!' : v.ganador === v.yo ? '¡Ganaste!' : `Ganó ${esc(nombres[v.ganador])}`)
       : meToca ? 'Tu turno' : `Turno de ${esc(nombres[v.turno])}`;
-    const orden = porPalo ? (a, b) => (a.p ?? 9) - (b.p ?? 9) || a.v - b.v : (a, b) => (a.v || 99) - (b.v || 99) || a.p - b.p;
-    const sueltas = v.mano.filter(c => !enGrupo(c.n)).sort(orden);
+    const sueltas = ordenar(v.mano.filter(c => !enGrupo(c.n)), porPalo);
     const una = elegidas.length === 1 ? elegidas[0] : null;
     const armado = elegidas.length >= 3 ? N.juego(elegidas.map(deMano)) : null;
     const guia = robar ? 'Roba del mazo o coge la de arriba.'
@@ -59,9 +54,9 @@ export function crearNaipe(nodo, { nombres, hacer, sonido, vibrar, esc }) {
         <div><button class="fr dorso" data-e="mazo" ${robar ? '' : 'disabled'} aria-label="Robar del mazo">${v.mazo}</button><small>Mazo</small></div>
         <div>${v.arriba ? carta(v.arriba, '', `data-e="coger" ${v.puedeCoger ? '' : 'disabled'}`) : '<span class="fr hueco"></span>'}<small>Descarte</small></div>
       </div>
-      <div class="tendido">${v.mesa.map((g, k) => `<button class="grupo" data-juego="${k}" ${jugar && bajado && una !== null && N.pegar(g, deMano(una)) ? '' : 'disabled'} aria-label="Juego: ${g.cartas.map(N.nombreCarta).join(', ')}">${g.cartas.map(c => `<span class="fr mini ${c.v === 0 ? 'joker' : ROJO(c.p) ? 'roja' : ''}">${N.figura(c.v)}${c.v === 0 ? '' : N.PALOS[c.p]}</span>`).join('')}</button>`).join('') || '<p class="nota">Nadie se ha bajado todavía.</p>'}</div>
+      <div class="tendido">${v.mesa.map((g, k) => `<button class="grupo" data-juego="${k}" ${jugar && bajado && una !== null && N.pegar(g, deMano(una)) ? '' : 'disabled'} aria-label="Juego: ${g.cartas.map(N.nombreCarta).join(', ')}">${g.cartas.map(mini).join('')}</button>`).join('') || '<p class="nota">Nadie se ha bajado todavía.</p>'}</div>
       ${guia ? `<p class="nota">${guia}</p>` : ''}
-      ${grupos.length ? `<div class="tendido propios">${grupos.map((g, i) => `<button class="grupo" data-quitar="${i}" aria-label="Deshacer este juego">${N.juego(g.map(deMano)).cartas.map(c => carta(c, 'mini')).join('').replace(/button/g, 'span')}</button>`).join('')}</div>
+      ${grupos.length ? `<div class="tendido propios">${grupos.map((g, i) => `<button class="grupo" data-quitar="${i}" aria-label="Deshacer este juego">${N.juego(g.map(deMano)).cartas.map(mini).join('')}</button>`).join('')}</div>
         <div class="fila"><button class="principal" data-e="bajar" ${bajado || puntosGrupos() >= N.PARA_BAJARSE ? '' : 'disabled'}>Bajar (${puntosGrupos()} puntos)</button></div>` : ''}
       <div class="mano">${sueltas.map(c => carta(c, `${elegidas.includes(c.n) ? 'elegida' : ''} ${v.cogida === c.n ? 'cogida' : ''}`, `data-n="${c.n}"`)).join('')}</div>
       ${fin ? '<button class="principal" data-e="revancha">Revancha</button>' : `<div class="fila">
@@ -127,9 +122,34 @@ export function crearNaipe(nodo, { nombres, hacer, sonido, vibrar, esc }) {
 // En un solo celular: de 2 a 4 puestos.
 const ultimo = { puestos: 2, personas: 1 };
 
-export const montarNaipe = (raiz, app) => montarMesaDeCartas(raiz, app, {
-  juego: 'naipe', logica: N, crear: crearNaipe, ultimo, pausaIA: 900,
-  intro: `<h3>51</h3>
-    <p>En tu turno robas una carta y botas otra. Los juegos son 3 o 4 iguales de distinto palo, o escaleras de 3 o más del mismo palo.</p>
-    <p class="nota">La primera vez que bajes, tus juegos deben sumar ${N.PARA_BAJARSE}: J, Q y K valen 10 y el as 11 (1 en A-2-3). Después puedes pegar cartas en la mesa. Gana quien se quede sin cartas. El continental y el tute llegan después.</p>`,
-});
+const JUEGOS = {
+  51: {
+    logica: N, crear: crearNaipe,
+    intro: `<h3>51</h3>
+      <p>En tu turno robas una carta y botas otra. Los juegos son 3 o 4 iguales de distinto palo, o escaleras de 3 o más del mismo palo.</p>
+      <p class="nota">La primera vez que bajes, tus juegos deben sumar ${N.PARA_BAJARSE}: J, Q y K valen 10 y el as 11 (1 en A-2-3). Después puedes pegar cartas en la mesa. Gana quien se quede sin cartas.</p>`,
+  },
+  continental: {
+    logica: C, crear: crearContinental,
+    intro: `<h3>Continental</h3>
+      <p>Siete rondas, y en cada una hay que bajarse con una combinación distinta. Trío: 3 o más del mismo número. Escalera: 4 o más seguidas del mismo palo.</p>
+      <p class="nota">Al cerrar la ronda, las cartas que queden en la mano suman puntos: 2 a 7 valen 5; 8 a K, 10; as, 20; comodín, 50. Gana quien menos puntos junte.</p>`,
+  },
+};
+
+export function montarNaipe(raiz, app) {
+  let desmontar = null;
+  function elegir(ev) {
+    const b = ev.target.closest('[data-naipe]');
+    if (!b) return;
+    app.sonido('toque');
+    raiz.removeEventListener('click', elegir);
+    desmontar = montarMesaDeCartas(raiz, app, { juego: 'naipe', ultimo, pausaIA: 900, ...JUEGOS[b.dataset.naipe] });
+  }
+  raiz.innerHTML = `${app.cabecera}<h3>¿Qué jugamos?</h3>
+    <button class="principal" data-naipe="51">51</button>
+    <button class="principal" data-naipe="continental">Continental</button>
+    <button disabled>Tute (pronto)</button>`;
+  raiz.addEventListener('click', elegir);
+  return () => { raiz.removeEventListener('click', elegir); desmontar?.(); };
+}

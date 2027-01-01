@@ -165,8 +165,9 @@ const ACCIONES = {
   volver: () => { location.hash = ''; },
   cerrar,
   solo: v => { location.hash = v; },
-  lejos: v => { cerrar(); juntos.crearDistancia(v); },
-  cerca: v => { cerrar(); juntos.invitarCerca(v); },
+  // El naipe tiene varios juegos: se escoge ya en la sala.
+  lejos: v => { cerrar(); juntos.crearDistancia(v === 'naipe' ? null : v); },
+  cerca: v => { cerrar(); juntos.invitarCerca(v === 'naipe' ? null : v); },
   maquina(id) {
     const j = JUEGOS.find(x => x.id === id);
     sonido('encender'); vibrar(30);

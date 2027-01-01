@@ -24,7 +24,7 @@ export function montarMesaDeCartas(raiz, app, { juego, logica, crear, intro, ult
   function hacer(a) {
     // La revancha la puede pedir cualquiera; lo demás, solo quien tiene el turno.
     if (!logica.aplicar(e, e.turno, a)) return app.sonido('no');
-    if (a.a === 'revancha') visible = inicial();
+    if (a.a === 'revancha' || a.a === 'siguiente') visible = inicial();
     refrescar();
   }
 
@@ -37,6 +37,7 @@ export function montarMesaDeCartas(raiz, app, { juego, logica, crear, intro, ult
       if (anotada !== e.id) { anotada = e.id; anotar(app, juego, personas, e.ganador); }
       return;
     }
+    if (e.fase !== 'jugar') return; // entre rondas, todos miran los puntos
     if (e.turno >= personas) {
       espera = setTimeout(() => {
         logica.aplicar(e, e.turno, logica.jugadaIA(logica.vista(e, e.turno)));

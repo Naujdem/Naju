@@ -41,7 +41,26 @@ Dos barajas francesas y 4 comodines; 14 cartas por jugador. En cada turno se rob
 - Ya bajado, se pueden pegar cartas en cualquier juego de la mesa. Quien pone la carta que reemplazaba un comodín, lo recoge.
 - Gana quien se quede sin cartas. Si el mazo se agota cuatro veces, gana quien tenga menos puntos en la mano.
 
-Continental y tute: por escribir.
+### Continental
+Dos barajas francesas y 4 comodines. Siete rondas; se reparten de 7 a 13 cartas.
+
+| Ronda | Hay que bajar |
+|---|---|
+| 1 | 2 tríos |
+| 2 | 1 trío y 1 escalera |
+| 3 | 2 escaleras |
+| 4 | 3 tríos |
+| 5 | 2 tríos y 1 escalera |
+| 6 | 1 trío y 2 escaleras |
+| 7 | 3 escaleras |
+
+- Trío: 3 o más del mismo número, con 2 comodines como mucho. Escalera: 4 o más seguidas del mismo palo, sin dos comodines juntos.
+- Ya bajado, solo se pegan cartas en los juegos de la mesa.
+- Cierra la ronda quien se quede sin cartas. Las de los demás suman: 2 a 7, 5; 8 a K, 10; as, 20; comodín, 50.
+- Gana quien menos puntos sume en las siete.
+- Por ahora no hay "compra" fuera de turno.
+
+Tute: por escribir.
 
 ## Dominó
 28 fichas, 7 por jugador. Con dos o tres jugadores, las sobrantes forman el pozo. Gana quien se quede sin fichas o, si se cierra, quien tenga menos puntos.
