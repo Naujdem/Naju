@@ -4,17 +4,20 @@ import { crearSala, CUPO } from './sala.js';
 import { porInternet, porCercania, nuevoCodigo, limpiarCodigo, LARGO } from './transporte.js';
 import { naval } from './naval-logica.js';
 import { crearNaval } from './naval.js';
+import { hockey } from './hockey-red-logica.js';
+import { crearHockeyRed } from './hockey-red.js';
 import { crearLobby } from './lobby.js';
 import { parear } from './qr.js';
 
 // Los juegos que ya se pueden jugar entre celulares.
-export const EN_RED = { naval };
-const NOMBRES = { naval: 'Batalla naval' };
+export const EN_RED = { naval, hockey };
+const NOMBRES = { naval: 'Batalla naval', hockey: 'Hockey de aire' };
 
 export function crearJuntos(app) {
   const { estado, guardar, sonido, vibrar, esc, avatar } = app;
   let sala = null, tipo = '', codigo = '', pendiente = null, cancelarQr = null;
-  let nodo = null, vistaNaval = null, anterior = '';
+  let nodo = null, vistaJuego = null, anterior = '';
+  const quitarVista = () => { vistaJuego?.quitar(); vistaJuego = null; };
 
   const miPerfil = () => D.perfil(estado, estado.yo) ?? D.perfil(estado, estado.pareja[0]);
   const yo = () => { const { nombre, avatar, color } = miPerfil(); return { id: estado.idCel, nombre, avatar, color }; };
@@ -64,7 +67,7 @@ export function crearJuntos(app) {
     sala?.cerrar(); sala = null;
     pendiente = null; anterior = ''; tipo = codigo = '';
     lobby.invitar(null);
-    vistaNaval?.quitar(); vistaNaval = null;
+    quitarVista();
   }
 
   function enlazarQr() {
@@ -138,18 +141,25 @@ export function crearJuntos(app) {
   function partida() {
     const s = sala;
     const cayo = s.anfitrion ? s.gente.some(g => !g.enLinea && s.jugadores.includes(g.id)) : !s.enLinea;
-    if (!nodo.querySelector('.partida')) {
-      nodo.innerHTML = `${app.cabecera('Batalla naval')}<div class="partida"><p class="aviso" role="status"></p><div></div><div class="fila pie"></div></div>`;
-      vistaNaval?.quitar(); vistaNaval = null;
+    const enVivo = s.juego === 'hockey' && !!s.vista; // ocupa toda la pantalla
+    if (nodo.querySelector('[data-partida]')?.dataset.partida !== `${s.juego}:${enVivo}`) {
+      quitarVista();
+      nodo.innerHTML = enVivo
+        ? `<div data-partida="${s.juego}:true"></div>`
+        : `${app.cabecera(NOMBRES[s.juego])}<div class="partida" data-partida="${s.juego}:false"><p class="aviso" role="status"></p><div></div><div class="fila pie"></div></div>`;
     }
-    const caja = nodo.querySelector('.partida');
-    caja.children[0].textContent = cayo ? 'Sin señal del otro celular, esperando…' : s.aviso;
+    const caja = nodo.querySelector('[data-partida]');
     const botones = `${tipo === 'cerca' && cayo ? '<button data-j="agregar">Volver a enlazar</button>' : ''}${s.anfitrion ? '<button data-j="terminar">Cambiar de juego</button>' : ''}<button class="peligro" data-j="salir">Salir</button>`;
+    const jugadores = s.jugadores.map(id => s.gente.find(g => g.id === id) ?? { nombre: 'rival', color: '#b9aedd' });
+    if (enVivo) {
+      vistaJuego ??= crearHockeyRed(caja, { sala: s, jugadores, cada: tipo === 'cerca' ? 33 : 50, sonido, vibrar, esc });
+      return vistaJuego.actualizar(s.vista, { cayo, botones });
+    }
+    caja.children[0].textContent = cayo ? 'Sin señal del otro celular, esperando…' : s.aviso;
     caja.children[2].innerHTML = botones;
     if (!s.vista) { caja.children[1].innerHTML = '<p>Hay una partida en curso. Espera a la siguiente.</p>'; return; }
-    const nombres = s.jugadores.map(id => s.gente.find(g => g.id === id)?.nombre ?? 'rival');
-    vistaNaval ??= crearNaval(caja.children[1], { nombres, hacer: a => sala?.hacer(a), sonido, vibrar, esc });
-    vistaNaval.actualizar(s.vista);
+    vistaJuego ??= crearNaval(caja.children[1], { nombres: jugadores.map(g => g.nombre), hacer: a => sala?.hacer(a), sonido, vibrar, esc });
+    vistaJuego.actualizar(s.vista);
   }
 
   function pintar() {
@@ -160,7 +170,7 @@ export function crearJuntos(app) {
       if (sala.gente.filter(g => g.enLinea).length >= EN_RED[j].minimo) { quiero = null; sala.empezar(j); return; }
     }
     if (sala?.juego) return partida();
-    vistaNaval?.quitar(); vistaNaval = null;
+    quitarVista();
     const escrito = nodo.querySelector('[data-codigo]')?.value ?? '';
     const conFoco = document.activeElement?.matches?.('[data-codigo]');
     nodo.innerHTML = `${app.cabecera('Jugar juntos')}${sala ? cuarto() : inicio()}`;
@@ -210,7 +220,7 @@ export function crearJuntos(app) {
       nodo.addEventListener('click', tocar);
       nodo.addEventListener('input', e => { if (e.target.matches('[data-codigo]')) e.target.value = limpiarCodigo(e.target.value); });
       pintar();
-      return () => { vistaNaval?.quitar(); vistaNaval = null; nodo = null; };
+      return () => { quitarVista(); nodo = null; };
     },
   };
 }

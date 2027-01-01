@@ -46,11 +46,17 @@ export function crearSala({ anfitrion, yo, juegos, transporte, alCambiar, cada =
         return t.mandar(m.de, m.rev === rev ? { t: 'eco' } : datos(m.de));
       }
       if (m.t === 'accion' && g) { g.oido = Date.now(); accion(m.de, m.accion); }
+      if (m.t === 'vivo' && g) {
+        g.oido = Date.now();
+        const puesto = partida?.jugadores.indexOf(m.de) ?? -1;
+        if (puesto >= 0) s.alVivo?.(m.d, puesto);
+      }
       return;
     }
     oido = Date.now();
     const volvio = !s.enLinea;
     s.enLinea = true;
+    if (m.t === 'vivo') { s.alVivo?.(m.d, 0); if (volvio) avisar(); return; }
     if (m.t === 'llena') { s.aviso = 'La sala ya está llena.'; s.enLinea = false; return avisar(); }
     if (m.t === 'adios') { s.aviso = 'Quien creó la sala salió.'; s.enLinea = false; s.juego = s.vista = null; return avisar(); }
     if (m.t === 'sala' && m.rev >= rev) {
@@ -88,6 +94,12 @@ export function crearSala({ anfitrion, yo, juegos, transporte, alCambiar, cada =
     },
     terminar() { if (anfitrion) { partida = null; publicar(); } },
     hacer(a) { if (anfitrion) accion(yo.id, a); else t.mandar(null, { t: 'accion', de: yo.id, accion: a }); },
+    // Para juegos en tiempo real: va directo entre jugadores, sin pasar por el estado de la sala.
+    vivo(d) {
+      if (cerrada) return;
+      if (!anfitrion) return t.mandar(null, { t: 'vivo', de: yo.id, d });
+      for (const id of partida?.jugadores ?? []) if (id !== yo.id) t.mandar(id, { t: 'vivo', d });
+    },
     saludar() { t.despertar?.(); if (!anfitrion) saludar(); },
     cerrar() {
       if (cerrada) return;

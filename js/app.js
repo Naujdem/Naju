@@ -4,7 +4,7 @@ import { avatar, icono } from './arte.js';
 import { sonar } from './sonido.js';
 import { montarHockey } from './hockey.js';
 import { montarNaval } from './naval.js';
-import { crearJuntos } from './juntos.js';
+import { crearJuntos, EN_RED } from './juntos.js';
 
 const app = document.querySelector('#app');
 const modal = document.querySelector('#modal');
@@ -158,13 +158,13 @@ const ACCIONES = {
   maquina(id) {
     const j = JUEGOS.find(x => x.id === id);
     sonido('encender'); vibrar(30);
-    if (j.listo && id === 'naval') {
+    if (j.listo && id in EN_RED) {
       // Conectados ya, se va directo a la sala.
       if (juntos.conectado()) { location.hash = 'juntos'; return; }
       return abrir(`<div class="pantalla grande" style="--c:${j.color}">${icono(j.id)}</div><h2>${j.nombre}</h2><p>${j.texto}</p>
-        <button class="principal" data-a="solo" data-v="naval">Contra la IA</button>
-        <button data-a="lejos" data-v="naval">Invitar a distancia</button>
-        <button data-a="cerca" data-v="naval">Invitar cerca (QR)</button>
+        <button class="principal" data-a="solo" data-v="${id}">${id === 'hockey' ? 'En este celular' : 'Contra la IA'}</button>
+        <button data-a="lejos" data-v="${id}">Invitar a distancia</button>
+        <button data-a="cerca" data-v="${id}">Invitar cerca (QR)</button>
         <button data-a="cerrar">Cerrar</button>`);
     }
     if (j.listo) { location.hash = id; return; }

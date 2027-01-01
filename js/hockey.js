@@ -5,6 +5,42 @@ import * as D from './datos.js';
 let ultimo = { rival: 'pareja', humano: 0, nivel: 'normal' };
 const DEDO = 28; // el mazo va un poco adelante del dedo para que se vea
 
+// Dibuja la mesa. En un solo celular el de arriba lee girado; entre celulares, no.
+export function pintarMesa(g, e, jugadores, { escala, ox, oy, girar = true }) {
+  const circulo = (x, y, r, relleno, borde) => {
+    g.beginPath(); g.arc(x, y, r, 0, 7);
+    if (relleno) { g.fillStyle = relleno; g.fill(); }
+    if (borde) { g.strokeStyle = borde; g.lineWidth = 4; g.stroke(); }
+  };
+  const raya = (x1, x2, y, color) => {
+    g.beginPath(); g.moveTo(x1, y); g.lineTo(x2, y); g.strokeStyle = color; g.lineWidth = 8; g.stroke();
+  };
+  g.clearRect(-ox / escala, -oy / escala, g.canvas.width, g.canvas.height);
+  g.fillStyle = '#0b0718';
+  g.fillRect(0, 0, L.W, L.H);
+  g.strokeStyle = '#5a3fa0'; g.lineWidth = 4;
+  g.strokeRect(2, 2, L.W - 4, L.H - 4);
+  raya(0, L.W, L.H / 2, '#3a2870');
+  circulo(L.W / 2, L.H / 2, 55, null, '#3a2870');
+  raya((L.W - L.ARCO) / 2, (L.W + L.ARCO) / 2, L.H - 3, jugadores[0].color);
+  raya((L.W - L.ARCO) / 2, (L.W + L.ARCO) / 2, 3, jugadores[1].color);
+  jugadores.forEach((j, i) => {
+    g.save();
+    g.translate(L.W / 2, L.H / 2);
+    if (i && girar) g.rotate(Math.PI);
+    const abajo = i && !girar ? -1 : 1; // sin girar, el rival va arriba y derecho
+    g.textAlign = 'center'; g.fillStyle = j.color;
+    g.globalAlpha = .55; g.font = '48px Pixel, monospace'; g.fillText(e.goles[i], 0, abajo > 0 ? 130 : -110);
+    g.globalAlpha = .8; g.font = '600 16px system-ui'; g.fillText(j.nombre, 0, abajo > 0 ? 155 : -85);
+    g.restore();
+  });
+  e.mazos.forEach((m, i) => {
+    circulo(m.x, m.y, L.MAZO - 2, jugadores[i].color + '55', jugadores[i].color);
+    circulo(m.x, m.y, 12, jugadores[i].color);
+  });
+  if (e.ganador === null) circulo(e.disco.x, e.disco.y, L.DISCO - 2, '#f3f0ff', '#ffe14d');
+}
+
 export function montarHockey(raiz, app) {
   const { estado, esc, sonido, vibrar } = app;
   let cancelar = () => {};
@@ -52,41 +88,7 @@ export function montarHockey(raiz, app) {
       dibujar();
     }
 
-    const circulo = (x, y, r, relleno, borde) => {
-      g.beginPath(); g.arc(x, y, r, 0, 7);
-      if (relleno) { g.fillStyle = relleno; g.fill(); }
-      if (borde) { g.strokeStyle = borde; g.lineWidth = 4; g.stroke(); }
-    };
-    const raya = (x1, x2, y, color) => {
-      g.beginPath(); g.moveTo(x1, y); g.lineTo(x2, y); g.strokeStyle = color; g.lineWidth = 8; g.stroke();
-    };
-
-    function dibujar() {
-      g.clearRect(-ox / escala, -oy / escala, lienzo.width, lienzo.height);
-      g.fillStyle = '#0b0718';
-      g.fillRect(0, 0, L.W, L.H);
-      g.strokeStyle = '#5a3fa0'; g.lineWidth = 4;
-      g.strokeRect(2, 2, L.W - 4, L.H - 4);
-      raya(0, L.W, L.H / 2, '#3a2870');
-      circulo(L.W / 2, L.H / 2, 55, null, '#3a2870');
-      raya((L.W - L.ARCO) / 2, (L.W + L.ARCO) / 2, L.H - 3, jugadores[0].color);
-      raya((L.W - L.ARCO) / 2, (L.W + L.ARCO) / 2, 3, jugadores[1].color);
-      // Cada quien lee su marcador derecho: el de arriba va girado.
-      jugadores.forEach((j, i) => {
-        g.save();
-        g.translate(L.W / 2, L.H / 2);
-        if (i) g.rotate(Math.PI);
-        g.textAlign = 'center'; g.fillStyle = j.color;
-        g.globalAlpha = .55; g.font = '48px Pixel, monospace'; g.fillText(e.goles[i], 0, 130);
-        g.globalAlpha = .8; g.font = '600 16px system-ui'; g.fillText(j.nombre, 0, 155);
-        g.restore();
-      });
-      e.mazos.forEach((m, i) => {
-        circulo(m.x, m.y, L.MAZO - 2, jugadores[i].color + '55', jugadores[i].color);
-        circulo(m.x, m.y, 12, jugadores[i].color);
-      });
-      if (e.ganador === null) circulo(e.disco.x, e.disco.y, L.DISCO - 2, '#f3f0ff', '#ffe14d');
-    }
+    const dibujar = () => pintarMesa(g, e, jugadores, { escala, ox, oy });
 
     function paso(ahora) {
       const dt = Math.min((ahora - antes) / 1000 || 0, .033);
