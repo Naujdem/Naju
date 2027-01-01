@@ -1,6 +1,6 @@
 // Pantallas de Espantada. La mesa sirve en un celular y entre celulares: recibe una vista y manda acciones.
 import * as E from './espantada-logica.js';
-import { selector, elegirPuesto, quienes, anotar } from './puestos.js';
+import { montarMesaDeCartas } from './mesa.js';
 
 const TONO = ['#f2bd0c', '#d9363e', '#27914a', '#2a6fd1'];
 // Marca de cada color, para no depender solo del color.
@@ -89,66 +89,10 @@ export function crearEspantada(nodo, { nombres, hacer, sonido, vibrar, esc }) {
   };
 }
 
-// En un solo celular: de 2 a 4 puestos. Con varias personas, el celular se pasa y las manos se tapan.
-let ultimo = { puestos: 2, personas: 1 };
+// En un solo celular: de 2 a 4 puestos.
+const ultimo = { puestos: 2, personas: 1 };
 
-export function montarEspantada(raiz, app) {
-  const { estado, esc, sonido } = app;
-  let espera, mesa = null, e = null, visible = 0, anotada = '', jugadores = [], personas = 1;
-  const cancelar = () => { clearTimeout(espera); mesa?.quitar(); mesa = null; };
-
-  function elegir() {
-    raiz.innerHTML = `${app.cabecera}
-      <p>Tira una carta del mismo color o figura. Al quedar con una, avisa. Gana quien se quede sin cartas.</p>
-      ${selector(ultimo, 'Con varias personas, pásense el celular.')}`;
-  }
-
-  function jugar() {
-    personas = ultimo.personas;
-    jugadores = quienes(estado, ultimo);
-    e = E.nuevo(ultimo.puestos);
-    visible = personas === 1 ? 0 : -1;
-    raiz.innerHTML = `${app.cabecera}<div></div>`;
-    mesa = crearEspantada(raiz.lastElementChild, { ...app, nombres: jugadores.map(j => j.nombre), hacer });
-    refrescar();
-  }
-
-  function hacer(a) {
-    // La revancha la puede pedir cualquiera; lo demás, solo quien tiene el turno.
-    if (!E.aplicar(e, e.turno, a)) return;
-    if (a.a === 'revancha') visible = personas === 1 ? 0 : -1;
-    refrescar();
-  }
-
-  function refrescar() {
-    clearTimeout(espera);
-    if (personas > 1 && visible !== e.turno) visible = -1;
-    mesa.actualizar(E.vista(e, visible));
-    const nodo = raiz.lastElementChild;
-    nodo.querySelector('.tapa')?.remove();
-    if (e.fase === 'fin') {
-      if (anotada !== e.id) { anotada = e.id; anotar(app, 'espantada', personas, e.ganador); }
-      return;
-    }
-    if (e.turno >= personas) {
-      espera = setTimeout(() => { E.aplicar(e, e.turno, E.jugadaIA(E.vista(e, e.turno))); refrescar(); }, 1100);
-    } else if (visible !== e.turno) {
-      const tapa = Object.assign(document.createElement('div'), { className: 'tapa' });
-      tapa.innerHTML = `<button class="principal" data-listo>Pásenle el celular a ${esc(jugadores[e.turno].nombre)}. Toca cuando lo tengas.</button>`;
-      nodo.querySelector('.mano').before(tapa);
-    }
-  }
-
-  function tocar(ev) {
-    if (ev.target.closest('[data-listo]')) { sonido('toque'); visible = e.turno; return refrescar(); }
-    const b = ev.target.closest('[data-r]');
-    if (!b) return;
-    const { r, v } = b.dataset;
-    if (r !== 'jugar') sonido('toque');
-    if (r === 'puestos' || r === 'personas') { elegirPuesto(ultimo, r, v); return elegir(); }
-    if (r === 'jugar') { sonido('encender'); jugar(); }
-  }
-  raiz.addEventListener('click', tocar);
-  elegir();
-  return () => { cancelar(); raiz.removeEventListener('click', tocar); };
-}
+export const montarEspantada = (raiz, app) => montarMesaDeCartas(raiz, app, {
+  juego: 'espantada', logica: E, crear: crearEspantada, ultimo,
+  intro: '<p>Tira una carta del mismo color o figura. Al quedar con una, avisa. Gana quien se quede sin cartas.</p>',
+});

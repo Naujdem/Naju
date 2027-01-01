@@ -164,3 +164,25 @@ textarea { width: 100%; background: #0b0718; color: #f3f0ff; border: 1px solid #
 .mano .naipe:not(:disabled) { translate: 0 -4px; box-shadow: 0 0 10px #ffe14d; }
 .mano .naipe:disabled { opacity: .55; }
 .tapa button { width: 100%; min-height: 104px; }
+
+.fr { width: 44px; height: 62px; min-height: 0; flex: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 0; background: #fbf7ee; color: #141024; border: 2px solid #b9aedd; border-radius: 7px; line-height: 1.1; opacity: 1; }
+.fr:disabled { opacity: 1; }
+.fr b { font-size: 18px; }
+.fr i { font-style: normal; font-size: 20px; }
+.fr.roja { color: #c8202f; }
+.fr.joker { color: #7a2fc4; }
+.fr.joker i { font-size: 9px; }
+.fr.dorso { background: repeating-linear-gradient(45deg, #3a2470 0 6px, #2d1d57 6px 12px); color: #fff; font-weight: 700; }
+.fr.dorso:disabled { opacity: .6; }
+.fr.hueco { background: #0b0718; }
+.fr.elegida { translate: 0 -8px; border-color: #ff4fa3; box-shadow: 0 0 10px #ff4fa3; }
+.fr.cogida { background: #fff3a8; }
+.fr.mini { width: auto; min-width: 28px; height: 30px; padding: 0 3px; font-size: 13px; font-weight: 700; flex-direction: row; }
+.fr.mini b, .fr.mini i { font-size: 13px; }
+.n51 .centro div { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.n51 .centro .fr:not(:disabled) { box-shadow: 0 0 10px #ffe14d; }
+.n51 .mano { gap: 4px; padding-top: 8px; }
+.tendido { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.grupo { display: flex; gap: 2px; padding: 4px; min-height: 0; background: #1c1138; opacity: 1; }
+.grupo:disabled { opacity: 1; border-color: transparent; }
+.grupo:not(:disabled) { border-color: #ffe14d; }

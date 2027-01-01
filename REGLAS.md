@@ -31,7 +31,17 @@ Todos corren a la vez. Tocar para saltar, deslizar hacia abajo para agacharse. L
 Al quedar con una carta hay que marcar "¡Una!" antes de tirar; si no, se roban 2. Los castigos no se acumulan. Gana quien se quede sin cartas.
 
 ## Naipe
-Una sola máquina en la sala. Al entrar se elige el juego: 51, continental o tute. Sin apuestas. Las reglas de cada uno se escriben en la etapa 5.
+Una sola máquina en la sala. Al entrar se elige el juego: 51, continental o tute. Sin apuestas.
+
+### 51
+Dos barajas francesas y 4 comodines; 14 cartas por jugador. En cada turno se roba del mazo y se bota una carta. Los juegos son 3 o 4 iguales de distinto palo, o escaleras de 3 o más del mismo palo, con al menos dos cartas que no sean comodín.
+
+- Para bajarse por primera vez, los juegos deben sumar 51 (J, Q, K: 10; as: 11, o 1 en A-2-3; el comodín vale lo que reemplaza).
+- La de arriba del descarte solo la puede coger quien ya se bajó, o quien se baja con ella en ese turno.
+- Ya bajado, se pueden pegar cartas en cualquier juego de la mesa. Quien pone la carta que reemplazaba un comodín, lo recoge.
+- Gana quien se quede sin cartas. Si el mazo se agota cuatro veces, gana quien tenga menos puntos en la mano.
+
+Continental y tute: por escribir.
 
 ## Dominó
 28 fichas, 7 por jugador. Con dos o tres jugadores, las sobrantes forman el pozo. Gana quien se quede sin fichas o, si se cierra, quien tenga menos puntos.
