@@ -18,13 +18,15 @@ import { continental } from './continental-logica.js';
 import { crearContinental } from './continental.js';
 import { tute } from './tute-logica.js';
 import { crearTute } from './tute.js';
+import { domino } from './domino-logica.js';
+import { crearDomino } from './domino.js';
 import { crearLobby } from './lobby.js';
 import { parear } from './qr.js';
 
 // Los juegos que ya se pueden jugar entre celulares.
-export const EN_RED = { naval, hockey, cuatro, memoria, espantada, naipe, continental, tute };
-const PANTALLA = { naval: crearNaval, cuatro: crearCuatro, memoria: crearMemoria, espantada: crearEspantada, naipe: crearNaipe, continental: crearContinental, tute: crearTute };
-const NOMBRES = { naval: 'Batalla naval', hockey: 'Hockey de aire', cuatro: 'Cuatro en línea', memoria: 'Memoria', espantada: 'Espantada', naipe: 'Naipe: 51', continental: 'Continental', tute: 'Tute' };
+export const EN_RED = { naval, hockey, cuatro, memoria, espantada, naipe, continental, tute, domino };
+const PANTALLA = { naval: crearNaval, cuatro: crearCuatro, memoria: crearMemoria, espantada: crearEspantada, naipe: crearNaipe, continental: crearContinental, tute: crearTute, domino: crearDomino };
+const NOMBRES = { naval: 'Batalla naval', hockey: 'Hockey de aire', cuatro: 'Cuatro en línea', memoria: 'Memoria', espantada: 'Espantada', naipe: 'Naipe: 51', continental: 'Continental', tute: 'Tute', domino: 'Dominó' };
 
 export function crearJuntos(app) {
   const { estado, guardar, sonido, vibrar, esc, avatar } = app;

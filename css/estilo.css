@@ -195,3 +195,14 @@ textarea { width: 100%; background: #0b0718; color: #f3f0ff; border: 1px solid #
 .fr.es.vieja { opacity: .55; }
 .tute .centro { flex-wrap: wrap; gap: 10px; }
 .tute .centro div:first-child { margin-right: 10px; max-width: 96px; font-size: 12px; }
+
+.ficha-d { width: 48px; height: 24px; flex: none; }
+.ficha-d.pie { width: 24px; height: 48px; }
+.ficha-d rect { fill: #fbf7ee; stroke: #b9aedd; stroke-width: 1.5; }
+.ficha-d path { stroke: #8c81b5; stroke-width: 1.5; }
+.ficha-d g { fill: #141024; }
+.cadena { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px; min-height: 120px; padding: 10px; background: #0f3b2e; border: 2px solid #6dff8b55; border-radius: 12px; }
+.mano .pieza { min-height: 0; padding: 5px 7px; opacity: 1; }
+.mano .pieza:disabled { opacity: .4; }
+.mano .pieza .ficha-d { width: 32px; height: 64px; display: block; }
+.mano .pieza.elegida { border-color: #ff4fa3; box-shadow: 0 0 10px #ff4fa3; }

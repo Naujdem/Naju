@@ -70,7 +70,11 @@ Baraja española de 40 cartas. De mayor a menor: as (11), tres (10), rey (4), ca
 - Gana quien más puntos junte; en empate, quien se llevó la última baza.
 
 ## Dominó
-28 fichas, 7 por jugador. Con dos o tres jugadores, las sobrantes forman el pozo. Gana quien se quede sin fichas o, si se cierra, quien tenga menos puntos.
+28 fichas, 7 por jugador, cada uno por su cuenta. Con dos o tres jugadores, las sobrantes forman el pozo.
+
+- La primera partida la abre el doble más alto; en la revancha abre quien ganó, con la que quiera.
+- Quien no puede, roba del pozo hasta poder; sin pozo, pasa.
+- Gana quien se quede sin fichas o, si se tranca, quien tenga menos puntos.
 
 ## Parqués
 4 fichas por jugador y dos dados. Se sale de la cárcel con pares. Caer sobre una ficha rival la devuelve a la cárcel, salvo en los seguros. Gana quien lleve sus 4 fichas a la meta.

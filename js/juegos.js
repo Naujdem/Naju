@@ -7,7 +7,7 @@ export const JUEGOS = [
   { id: 'huye', listo: true, nombre: 'Huye de la Candileja', de: 2, a: 4, ia: true, etapa: 4, color: '#ff5a36', texto: 'Salta y agáchate. Gana el último en pie.' },
   { id: 'espantada', listo: true, nombre: 'Espantada', de: 2, a: 4, ia: true, etapa: 5, color: '#b48cff', texto: 'Quédate sin cartas antes que los demás.' },
   { id: 'naipe', listo: true, nombre: 'Naipe', de: 2, a: 4, ia: true, etapa: 5, color: '#ff4fa3', texto: '51, continental o tute. Sin apuestas.' },
-  { id: 'domino', nombre: 'Dominó', de: 2, a: 4, ia: true, etapa: 6, color: '#f3f0ff', texto: '28 fichas. Gana quien se quede sin ninguna.' },
+  { id: 'domino', listo: true, nombre: 'Dominó', de: 2, a: 4, ia: true, etapa: 6, color: '#f3f0ff', texto: '28 fichas. Gana quien se quede sin ninguna.' },
   { id: 'parques', nombre: 'Parqués', de: 2, a: 4, ia: true, etapa: 6, color: '#6dff8b', texto: 'Lleva tus 4 fichas a la meta.' },
   { id: 'memoria', listo: true, nombre: 'Memoria', de: 2, a: 4, ia: true, etapa: 6, color: '#3dffd0', texto: 'Parejas de plantas y animales de Colombia.' },
   { id: 'stop', nombre: 'Stop', de: 2, a: 4, ia: false, etapa: 7, color: '#ff6b6b', texto: 'Una letra, cinco categorías y el que termine grita Stop.' },
