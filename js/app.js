@@ -4,6 +4,7 @@ import { avatar, icono } from './arte.js';
 import { sonar } from './sonido.js';
 import { montarHockey } from './hockey.js';
 import { montarNaval } from './naval.js';
+import { montarCuatro } from './cuatro.js';
 import { crearJuntos, EN_RED } from './juntos.js';
 
 const app = document.querySelector('#app');
@@ -29,7 +30,7 @@ const cabecera = titulo => `<header><button class="volver" data-a="volver" aria-
 
 // Cada juego listo se monta en su propia pantalla y devuelve cómo desmontarlo.
 const juntos = crearJuntos({ estado, guardar, sonido, vibrar, avatar, esc, cabecera: t => cabecera(t) });
-const MONTAR = { hockey: montarHockey, naval: montarNaval, juntos: raiz => juntos.montar(raiz) };
+const MONTAR = { hockey: montarHockey, naval: montarNaval, cuatro: montarCuatro, juntos: raiz => juntos.montar(raiz) };
 let desmontar = null;
 
 const PANTALLAS = {
@@ -107,10 +108,16 @@ function pintar() {
     desmontar = MONTAR[v](app, {
       estado, guardar, sonido, vibrar, avatar, esc,
       cabecera: cabecera(JUEGOS.find(j => j.id === v)?.nombre ?? ''), miNombre: yo.nombre,
+      nombresPareja: estado.pareja.map(id => D.perfil(estado, id).nombre),
+      // De a dos en este celular juega la pareja; null es empate.
+      alTerminarPareja(juego, lado) {
+        D.registrar(estado, { juego, jugadores: estado.pareja, ganador: lado === null ? null : estado.pareja[lado] });
+        guardar();
+      },
       // Contra la IA queda en el historial, pero no suma al marcador de pareja.
       alTerminarIA(juego, gane, partida) {
         if (estado.resultados.some(r => r.partida === partida)) return;
-        D.registrar(estado, { juego, jugadores: [yo.id, 'ia'], ganador: gane ? yo.id : 'ia' });
+        D.registrar(estado, { juego, jugadores: [yo.id, 'ia'], ganador: gane === null ? null : gane ? yo.id : 'ia' });
         estado.resultados.at(-1).partida = partida;
         guardar();
       },
@@ -162,7 +169,7 @@ const ACCIONES = {
       // Conectados ya, se va directo a la sala.
       if (juntos.conectado()) { location.hash = 'juntos'; return; }
       return abrir(`<div class="pantalla grande" style="--c:${j.color}">${icono(j.id)}</div><h2>${j.nombre}</h2><p>${j.texto}</p>
-        <button class="principal" data-a="solo" data-v="${id}">${id === 'hockey' ? 'En este celular' : 'Contra la IA'}</button>
+        <button class="principal" data-a="solo" data-v="${id}">${id === 'hockey' || id === 'cuatro' ? 'En este celular' : 'Contra la IA'}</button>
         <button data-a="lejos" data-v="${id}">Invitar a distancia</button>
         <button data-a="cerca" data-v="${id}">Invitar cerca (QR)</button>
         <button data-a="cerrar">Cerrar</button>`);

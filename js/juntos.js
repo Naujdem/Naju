@@ -4,14 +4,16 @@ import { crearSala, CUPO } from './sala.js';
 import { porInternet, porCercania, nuevoCodigo, limpiarCodigo, LARGO } from './transporte.js';
 import { naval } from './naval-logica.js';
 import { crearNaval } from './naval.js';
+import { cuatro } from './cuatro-logica.js';
+import { crearCuatro } from './cuatro.js';
 import { hockey } from './hockey-red-logica.js';
 import { crearHockeyRed } from './hockey-red.js';
 import { crearLobby } from './lobby.js';
 import { parear } from './qr.js';
 
 // Los juegos que ya se pueden jugar entre celulares.
-export const EN_RED = { naval, hockey };
-const NOMBRES = { naval: 'Batalla naval', hockey: 'Hockey de aire' };
+export const EN_RED = { naval, hockey, cuatro };
+const NOMBRES = { naval: 'Batalla naval', hockey: 'Hockey de aire', cuatro: 'Cuatro en línea' };
 
 export function crearJuntos(app) {
   const { estado, guardar, sonido, vibrar, esc, avatar } = app;
@@ -46,7 +48,7 @@ export function crearJuntos(app) {
     const v = s.vista;
     if (!v || v.fase !== 'fin') return;
     const otro = s.jugadores[1 - v.yo];
-    if (D.anotarRemoto(estado, { juego: s.juego, partida: v.id, miId: miPerfil().id, amigo: otro, gane: v.ganador === v.yo })) guardar();
+    if (D.anotarRemoto(estado, { juego: s.juego, partida: v.id, miId: miPerfil().id, amigo: otro, gane: v.ganador === null ? null : v.ganador === v.yo })) guardar();
   }
 
   function abrir(nuevoTipo, anfitrion, cod = '') {
@@ -158,7 +160,7 @@ export function crearJuntos(app) {
     caja.children[0].textContent = cayo ? 'Sin señal del otro celular, esperando…' : s.aviso;
     caja.children[2].innerHTML = botones;
     if (!s.vista) { caja.children[1].innerHTML = '<p>Hay una partida en curso. Espera a la siguiente.</p>'; return; }
-    vistaJuego ??= crearNaval(caja.children[1], { nombres: jugadores.map(g => g.nombre), hacer: a => sala?.hacer(a), sonido, vibrar, esc });
+    vistaJuego ??= (s.juego === 'cuatro' ? crearCuatro : crearNaval)(caja.children[1], { nombres: jugadores.map(g => g.nombre), hacer: a => sala?.hacer(a), sonido, vibrar, esc });
     vistaJuego.actualizar(s.vista);
   }
 

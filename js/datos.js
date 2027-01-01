@@ -105,11 +105,11 @@ export function anotarRemoto(e, { juego, partida, miId, amigo, gane }) {
   const a = e.amigos[amigo];
   if (!a || !partida || a.ultima === partida) return false;
   a.ultima = partida;
-  a[gane ? 'ganadas' : 'perdidas']++;
+  if (gane !== null) a[gane ? 'ganadas' : 'perdidas']++; // null es empate
   const lado = e.pareja.indexOf(miId);
   if (e.parejaAmigo === amigo && lado >= 0) {
     const otro = e.pareja[1 - lado];
-    registrar(e, { juego, jugadores: [miId, otro], ganador: gane ? miId : otro });
+    registrar(e, { juego, jugadores: [miId, otro], ganador: gane === null ? null : gane ? miId : otro });
   }
   return true;
 }
