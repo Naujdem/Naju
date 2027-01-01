@@ -11,6 +11,9 @@ const AVATAR = {
   aguacate: `<path d="M24 3c8 0 9 10 13 18s5 24-13 24S7 29 11 21 16 3 24 3z" fill="#3f8f3a"/><path d="M24 9c5 0 6 8 9 14s4 18-9 18-12-12-9-18 4-14 9-14z" fill="#d9ed8f"/><circle cx="24" cy="31" r="7" fill="#8a5a33"/>${ojos(20, 28, 18)}`,
   colibri: `<path d="M4 40l14-10 4 6z" fill="#0f9f8a"/><ellipse cx="24" cy="27" rx="11" ry="9" fill="#2fe0a8"/><circle cx="31" cy="18" r="8" fill="#19b894"/><path d="M37 17l11-4-10 7z" fill="#fff"/><path d="M22 24Q6 16 8 3q14 5 20 19z" fill="#7cf5ff"/>${ojos(32, 32, 17)}`,
   jaguar: `<circle cx="11" cy="13" r="7" fill="#f2a43a"/><circle cx="37" cy="13" r="7" fill="#f2a43a"/><circle cx="24" cy="26" r="18" fill="#f2a43a"/><path d="M22 12h4M12 30h3M34 31h3M14 19h2M32 17h3" stroke="#3a2412" stroke-width="3" stroke-linecap="round"/><ellipse cx="24" cy="34" rx="9" ry="7" fill="#fff3da"/>${ojos(17, 31, 24)}<path d="M21 31h6l-3 3zM24 34v3" fill="#3a2412" stroke="#3a2412"/>`,
+  orquidea: `<g fill="#d86bff"><ellipse cx="24" cy="11" rx="7" ry="10"/><ellipse cx="11" cy="22" rx="10" ry="7"/><ellipse cx="37" cy="22" rx="10" ry="7"/><ellipse cx="15" cy="36" rx="7" ry="9" transform="rotate(35 15 36)"/><ellipse cx="33" cy="36" rx="7" ry="9" transform="rotate(-35 33 36)"/></g><circle cx="24" cy="25" r="7" fill="#fff"/><circle cx="24" cy="27" r="4" fill="#ff4fa3"/>`,
+  frailejon: `<rect x="19" y="22" width="10" height="23" rx="3" fill="#8a6a45"/><path d="M24 24L3 22l13-4L7 7l13 8 4-13 4 13 13-8-9 11 13 4z" fill="#b9d9a0"/><circle cx="24" cy="19" r="5" fill="#ffe14d"/>`,
+  palma: `<path d="M22 18h4l2 28h-7z" fill="#e8e2cf"/><path d="M22 26h5M22 34h5M22 41h5" stroke="#8a8270" stroke-width="1.5"/><path d="M24 17C18 6 7 8 3 18c8-5 14-3 21-1zM24 17c6-11 17-9 21 1-8-5-14-3-21-1zM24 17C16 16 10 22 10 30c4-7 8-10 14-13zm0 0c8-1 14 5 14 13-4-7-8-10-14-13zM24 17c-6-6-5-12 0-15 5 3 6 9 0 15z" fill="#3fae4a"/>`,
 };
 export const avatar = id => svg(AVATAR[id] ?? AVATAR.rana, 'avatar');
 

@@ -6,14 +6,17 @@ import { naval } from './naval-logica.js';
 import { crearNaval } from './naval.js';
 import { cuatro } from './cuatro-logica.js';
 import { crearCuatro } from './cuatro.js';
+import { memoria } from './memoria-logica.js';
+import { crearMemoria } from './memoria.js';
 import { hockey } from './hockey-red-logica.js';
 import { crearHockeyRed } from './hockey-red.js';
 import { crearLobby } from './lobby.js';
 import { parear } from './qr.js';
 
 // Los juegos que ya se pueden jugar entre celulares.
-export const EN_RED = { naval, hockey, cuatro };
-const NOMBRES = { naval: 'Batalla naval', hockey: 'Hockey de aire', cuatro: 'Cuatro en línea' };
+export const EN_RED = { naval, hockey, cuatro, memoria };
+const PANTALLA = { naval: crearNaval, cuatro: crearCuatro, memoria: crearMemoria };
+const NOMBRES = { naval: 'Batalla naval', hockey: 'Hockey de aire', cuatro: 'Cuatro en línea', memoria: 'Memoria' };
 
 export function crearJuntos(app) {
   const { estado, guardar, sonido, vibrar, esc, avatar } = app;
@@ -46,7 +49,7 @@ export function crearJuntos(app) {
   // Cada celular anota el resultado en su propio marcador, una sola vez por partida.
   function anotar(s) {
     const v = s.vista;
-    if (!v || v.fase !== 'fin') return;
+    if (!v || v.fase !== 'fin' || s.jugadores.length !== 2) return; // con 3 o 4 no hay marcador de pareja
     const otro = s.jugadores[1 - v.yo];
     if (D.anotarRemoto(estado, { juego: s.juego, partida: v.id, miId: miPerfil().id, amigo: otro, gane: v.ganador === null ? null : v.ganador === v.yo })) guardar();
   }
@@ -160,7 +163,7 @@ export function crearJuntos(app) {
     caja.children[0].textContent = cayo ? 'Sin señal del otro celular, esperando…' : s.aviso;
     caja.children[2].innerHTML = botones;
     if (!s.vista) { caja.children[1].innerHTML = '<p>Hay una partida en curso. Espera a la siguiente.</p>'; return; }
-    vistaJuego ??= (s.juego === 'cuatro' ? crearCuatro : crearNaval)(caja.children[1], { nombres: jugadores.map(g => g.nombre), hacer: a => sala?.hacer(a), sonido, vibrar, esc });
+    vistaJuego ??= PANTALLA[s.juego](caja.children[1], { nombres: jugadores.map(g => g.nombre), hacer: a => sala?.hacer(a), sonido, vibrar, esc });
     vistaJuego.actualizar(s.vista);
   }
 

@@ -9,7 +9,7 @@ export const JUEGOS = [
   { id: 'naipe', nombre: 'Naipe', de: 2, a: 4, ia: true, etapa: 5, color: '#ff4fa3', texto: '51, continental o tute. Sin apuestas.' },
   { id: 'domino', nombre: 'Dominó', de: 2, a: 4, ia: true, etapa: 6, color: '#f3f0ff', texto: '28 fichas. Gana quien se quede sin ninguna.' },
   { id: 'parques', nombre: 'Parqués', de: 2, a: 4, ia: true, etapa: 6, color: '#6dff8b', texto: 'Lleva tus 4 fichas a la meta.' },
-  { id: 'memoria', nombre: 'Memoria', de: 2, a: 4, ia: true, etapa: 6, color: '#3dffd0', texto: 'Parejas de plantas y animales de Colombia.' },
+  { id: 'memoria', listo: true, nombre: 'Memoria', de: 2, a: 4, ia: true, etapa: 6, color: '#3dffd0', texto: 'Parejas de plantas y animales de Colombia.' },
   { id: 'stop', nombre: 'Stop', de: 2, a: 4, ia: false, etapa: 7, color: '#ff6b6b', texto: 'Una letra, cinco categorías y el que termine grita Stop.' },
   { id: 'dibujo', nombre: 'Adivina el dibujo', de: 2, a: 4, ia: false, etapa: 7, color: '#ffa8e2', texto: 'Uno dibuja y los demás adivinan.' },
   { id: 'tejo', nombre: 'Tejo', de: 2, a: 4, ia: true, etapa: 7, color: '#d6ff4d', texto: 'Lanza con el dedo y revienta las mechas.' },

@@ -5,6 +5,7 @@ import { sonar } from './sonido.js';
 import { montarHockey } from './hockey.js';
 import { montarNaval } from './naval.js';
 import { montarCuatro } from './cuatro.js';
+import { montarMemoria } from './memoria.js';
 import { crearJuntos, EN_RED } from './juntos.js';
 
 const app = document.querySelector('#app');
@@ -30,7 +31,7 @@ const cabecera = titulo => `<header><button class="volver" data-a="volver" aria-
 
 // Cada juego listo se monta en su propia pantalla y devuelve cómo desmontarlo.
 const juntos = crearJuntos({ estado, guardar, sonido, vibrar, avatar, esc, cabecera: t => cabecera(t) });
-const MONTAR = { hockey: montarHockey, naval: montarNaval, cuatro: montarCuatro, juntos: raiz => juntos.montar(raiz) };
+const MONTAR = { hockey: montarHockey, naval: montarNaval, cuatro: montarCuatro, memoria: montarMemoria, juntos: raiz => juntos.montar(raiz) };
 let desmontar = null;
 
 const PANTALLAS = {
@@ -169,7 +170,7 @@ const ACCIONES = {
       // Conectados ya, se va directo a la sala.
       if (juntos.conectado()) { location.hash = 'juntos'; return; }
       return abrir(`<div class="pantalla grande" style="--c:${j.color}">${icono(j.id)}</div><h2>${j.nombre}</h2><p>${j.texto}</p>
-        <button class="principal" data-a="solo" data-v="${id}">${id === 'hockey' || id === 'cuatro' ? 'En este celular' : 'Contra la IA'}</button>
+        <button class="principal" data-a="solo" data-v="${id}">${id !== 'naval' ? 'En este celular' : 'Contra la IA'}</button>
         <button data-a="lejos" data-v="${id}">Invitar a distancia</button>
         <button data-a="cerca" data-v="${id}">Invitar cerca (QR)</button>
         <button data-a="cerrar">Cerrar</button>`);
