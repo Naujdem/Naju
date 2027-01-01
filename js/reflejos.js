@@ -1,10 +1,9 @@
 // Pantallas del duelo de reflejos: elegir cuántos juegan y la mesa dividida en zonas.
 import * as L from './reflejos-logica.js';
-import * as D from './datos.js';
 import { icono } from './arte.js';
+import { selector, elegirPuesto, quienes, anotar } from './puestos.js';
 
 let ultimo = { puestos: 2, personas: 2 };
-const EXTRA = [{ nombre: 'Jugador 3', color: '#ffe14d' }, { nombre: 'Jugador 4', color: '#6dff8b' }];
 const ENTRE_RONDAS = 1500;
 
 export function montarReflejos(raiz, app) {
@@ -12,23 +11,15 @@ export function montarReflejos(raiz, app) {
   let cancelar = () => {};
 
   function elegir() {
-    const opcion = (clave, valor) => `<button data-r="${clave}" data-v="${valor}" aria-pressed="${ultimo[clave] === valor}">${valor}</button>`;
-    const ia = ultimo.puestos - ultimo.personas;
     raiz.innerHTML = `${app.cabecera}
       <p>Cuando aparezca el espanto, toca primero tu zona. Tocar antes resta un punto. Gana quien llegue a ${L.META}.</p>
-      <h3>¿Cuántos puestos?</h3>
-      <div class="fila">${[2, 3, 4].map(n => opcion('puestos', n)).join('')}</div>
-      <h3>¿Cuántas personas?</h3>
-      <div class="fila">${Array.from({ length: ultimo.puestos }, (_, i) => opcion('personas', i + 1)).join('')}</div>
-      <p class="nota">${ia ? `La IA ocupa ${ia === 1 ? 'un puesto' : `${ia} puestos`}. ` : ''}Pongan el celular en la mesa.</p>
-      <button class="principal" data-r="jugar">¡A jugar!</button>`;
+      ${selector(ultimo)}`;
   }
 
   function jugar() {
     const { puestos, personas } = ultimo;
-    const pareja = estado.pareja.map(id => D.perfil(estado, id));
-    const quien = j => (j >= personas ? { nombre: puestos - personas > 1 ? `IA ${j - personas + 1}` : 'IA', color: '#b9aedd' }
-      : j < 2 ? pareja[j] : EXTRA[j - 2]);
+    const jugadores = quienes(estado, ultimo);
+    const quien = j => jugadores[j];
     // La zona 0 va abajo y la 1 arriba, para que la pareja quede frente a frente.
     const orden = { 2: [1, 0], 3: [1, 0, 2], 4: [1, 2, 0, 3] }[puestos];
     raiz.innerHTML = `<div class="duelo z${puestos}">${orden.map(j => `
@@ -92,9 +83,7 @@ export function montarReflejos(raiz, app) {
     function terminar() {
       parar();
       const g = e.ganador;
-      // El marcador de pareja solo cambia si gana uno de los dos y ambos jugaron.
-      if (personas >= 2 && g < 2) app.alTerminarPareja('reflejos', g);
-      else if (personas === 1) app.alTerminarIA('reflejos', g === 0, Math.random().toString(36).slice(2));
+      anotar(app, 'reflejos', personas, g);
       sonido('fin'); vibrar(300);
       velo.innerHTML = `<div class="ficha"><h2>Ganó ${esc(quien(g).nombre)}</h2>
         <button class="principal" data-r="otra">Revancha</button><button data-r="salir">Salir</button></div>`;
@@ -129,11 +118,7 @@ export function montarReflejos(raiz, app) {
     if (!b) return;
     const { r, v } = b.dataset;
     if (r !== 'jugar') sonido('toque');
-    if (r === 'puestos' || r === 'personas') {
-      ultimo[r] = Number(v);
-      ultimo.personas = Math.min(ultimo.personas, ultimo.puestos);
-      return elegir();
-    }
+    if (r === 'puestos' || r === 'personas') { elegirPuesto(ultimo, r, v); return elegir(); }
     if (r === 'jugar' || r === 'otra') { cancelar(); sonido('encender'); return jugar(); }
     if (r === 'salir') { location.hash = ''; return; }
     raiz.querySelector('.duelo').acciones[r]();
