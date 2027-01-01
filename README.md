@@ -47,3 +47,11 @@ Cada juego se termina y se prueba en celulares reales antes de pasar al siguient
 ## Se reutiliza de Candileja
 
 Conexión por QR, online con código, lista de amigos, instalación como app, ajustes, sonidos y logros. La conexión de Candileja es para dos; aquí hay que ampliarla a cuatro.
+
+## Probar
+
+- En el computador: `python3 -m http.server` y abrir `http://localhost:8000`.
+- Pruebas: `npm test`.
+- Al cambiar cualquier archivo publicado, subir el número de `CACHE` en `sw.js`.
+
+La letra pixelada es Press Start 2P (licencia en `lib/LICENCIA-pixel.txt`).
