@@ -3,6 +3,9 @@ import * as N from './naipe51-logica.js';
 import * as C from './continental-logica.js';
 import { carta, mini, ordenar } from './carta.js';
 import { crearContinental } from './continental.js';
+import * as T from './tute-logica.js';
+import { crearTute } from './tute.js';
+import { anotar } from './puestos.js';
 import { montarMesaDeCartas } from './mesa.js';
 
 export function crearNaipe(nodo, { nombres, hacer, sonido, vibrar, esc }) {
@@ -135,6 +138,17 @@ const JUEGOS = {
       <p>Siete rondas, y en cada una hay que bajarse con una combinación distinta. Trío: 3 o más del mismo número. Escalera: 4 o más seguidas del mismo palo.</p>
       <p class="nota">Al cerrar la ronda, las cartas que queden en la mano suman puntos: 2 a 7 valen 5; 8 a K, 10; as, 20; comodín, 50. Gana quien menos puntos junte.</p>`,
   },
+  tute: {
+    logica: T, crear: crearTute, pausaIA: 1200,
+    intro: `<h3>Tute</h3>
+      <p>Se juegan bazas con la baraja española. As vale 11, tres 10, rey 4, caballo 3 y sota 2; la última baza, 10. Gana quien más puntos junte.</p>
+      <p class="nota">Al ganar una baza se puede cantar rey y caballo del mismo palo: 20, o 40 si es el de triunfo. Los cuatro reyes o caballos son tute y gana la partida. De a cuatro se juega en parejas.</p>`,
+    // De a cuatro gana una pareja: solo se anota si una persona jugó contra la IA.
+    alFinal: (app, juego, personas, ganador, puestos) => {
+      if (puestos < 4) anotar(app, juego, personas, ganador);
+      else if (personas === 1) anotar(app, juego, 1, ganador);
+    },
+  },
 };
 
 export function montarNaipe(raiz, app) {
@@ -144,12 +158,12 @@ export function montarNaipe(raiz, app) {
     if (!b) return;
     app.sonido('toque');
     raiz.removeEventListener('click', elegir);
-    desmontar = montarMesaDeCartas(raiz, app, { juego: 'naipe', ultimo, pausaIA: 900, ...JUEGOS[b.dataset.naipe] });
+    desmontar = montarMesaDeCartas(raiz, app, { juego: 'naipe', ultimo: { ...ultimo }, pausaIA: 900, ...JUEGOS[b.dataset.naipe] });
   }
   raiz.innerHTML = `${app.cabecera}<h3>¿Qué jugamos?</h3>
     <button class="principal" data-naipe="51">51</button>
     <button class="principal" data-naipe="continental">Continental</button>
-    <button disabled>Tute (pronto)</button>`;
+    <button class="principal" data-naipe="tute">Tute</button>`;
   raiz.addEventListener('click', elegir);
   return () => { raiz.removeEventListener('click', elegir); desmontar?.(); };
 }

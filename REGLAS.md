@@ -60,7 +60,14 @@ Dos barajas francesas y 4 comodines. Siete rondas; se reparten de 7 a 13 cartas.
 - Gana quien menos puntos sume en las siete.
 - Por ahora no hay "compra" fuera de turno.
 
-Tute: por escribir.
+### Tute
+Baraja española de 40 cartas. De mayor a menor: as (11), tres (10), rey (4), caballo (3), sota (2), 7, 6, 5, 4 y 2. La última baza vale 10.
+
+- **De a dos:** 8 cartas y mazo. Mientras haya mazo se tira cualquier carta; cuando se acaba, hay que asistir, montar si se puede y, sin el palo, tirar triunfo.
+- **De a tres:** 13 cartas, sin el 2 de oros. **De a cuatro:** 10 cartas, en parejas. En ambos rigen las obligaciones desde el principio.
+- Quien gana una baza puede cantar, antes de salir, rey y caballo del mismo palo: 20, o 40 en triunfo (primero las cuarenta). Con los cuatro reyes o caballos, tute: gana la partida.
+- De a dos, quien acaba de ganar puede cambiar la carta de triunfo con el 7 (si es as, tres o figura) o con el 2 (si es del 4 al 7).
+- Gana quien más puntos junte; en empate, quien se llevó la última baza.
 
 ## Dominó
 28 fichas, 7 por jugador. Con dos o tres jugadores, las sobrantes forman el pozo. Gana quien se quede sin fichas o, si se cierra, quien tenga menos puntos.

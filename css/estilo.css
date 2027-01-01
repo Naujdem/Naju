@@ -186,3 +186,12 @@ textarea { width: 100%; background: #0b0718; color: #f3f0ff; border: 1px solid #
 .grupo { display: flex; gap: 2px; padding: 4px; min-height: 0; background: #1c1138; opacity: 1; }
 .grupo:disabled { opacity: 1; border-color: transparent; }
 .grupo:not(:disabled) { border-color: #ffe14d; }
+
+.fr.es { height: 70px; }
+.fr.es b { font-size: 15px; line-height: 1; }
+.fr.es svg { width: 28px; height: 28px; }
+.fr.es small { font-size: 9px; line-height: 1; min-height: 9px; color: #141024; }
+.fr.es:disabled { opacity: .5; }
+.fr.es.vieja { opacity: .55; }
+.tute .centro { flex-wrap: wrap; gap: 10px; }
+.tute .centro div:first-child { margin-right: 10px; max-width: 96px; font-size: 12px; }
