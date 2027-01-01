@@ -1,6 +1,6 @@
 // Las máquinas de la sala. Cuando un juego esté listo, se le pone `listo: true`.
 export const JUEGOS = [
-  { id: 'hockey', nombre: 'Hockey de aire', de: 2, a: 2, ia: true, etapa: 2, color: '#35e0ff', texto: 'Un celular, uno en cada extremo. Gana quien meta 7 goles.' },
+  { id: 'hockey', listo: true, nombre: 'Hockey de aire', de: 2, a: 2, ia: true, etapa: 2, color: '#35e0ff', texto: 'Un celular, uno en cada extremo. Gana quien meta 7 goles.' },
   { id: 'reflejos', nombre: 'Duelo de reflejos', de: 2, a: 4, ia: true, etapa: 2, color: '#ffe14d', texto: 'Cuando aparezca el espanto, toca primero tu zona.' },
   { id: 'cuatro', nombre: 'Cuatro en línea', de: 2, a: 2, ia: true, etapa: 2, color: '#ff8a3d', texto: 'Deja caer arepas y alinea cuatro.' },
   { id: 'naval', nombre: 'Batalla naval', de: 2, a: 2, ia: true, etapa: 3, color: '#4f8bff', texto: 'Hunde el champán, el planchón, la lancha, la chalupa y la canoa.' },

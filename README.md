@@ -34,7 +34,7 @@ Sala de minijuegos retro para jugar en el celular, pensada sobre todo para dos p
 
 - [ ] **0. Diseño:** nombre, estilo, repo y reglas ([REGLAS.md](REGLAS.md))
 - [ ] **1. Base:** menú, perfiles, marcador de pareja, ajustes, instalable
-- [ ] **2. Un solo celular:** hockey de aire, duelo de reflejos, cuatro en línea
+- [ ] **2. Un solo celular** (hockey hecho, falta probarlo en celulares): hockey de aire, duelo de reflejos, cuatro en línea
 - [ ] **3. Conexión (hasta 4, un celular de anfitrión):** QR sin datos y online con código, probada con batalla naval
 - [ ] **4. Huye de la Candileja**
 - [ ] **5. Cartas:** Espantada y naipe

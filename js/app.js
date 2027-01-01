@@ -2,6 +2,7 @@ import * as D from './datos.js';
 import { JUEGOS } from './juegos.js';
 import { avatar, icono } from './arte.js';
 import { sonar } from './sonido.js';
+import { montarHockey } from './hockey.js';
 
 const app = document.querySelector('#app');
 const modal = document.querySelector('#modal');
@@ -22,6 +23,10 @@ const jugador = (id, extra = '') => {
   return `<div class="jugador" style="--c:${p.color}">${avatar(p.avatar)}<span>${esc(p.nombre)}</span>${extra}</div>`;
 };
 const cabecera = titulo => `<header><button class="volver" data-a="volver" aria-label="Volver">◀</button><h2>${titulo}</h2></header>`;
+
+// Cada juego listo se monta en su propia pantalla y devuelve cómo desmontarlo.
+const MONTAR = { hockey: montarHockey };
+let desmontar = null;
 
 const PANTALLAS = {
   sala() {
@@ -86,10 +91,14 @@ const PANTALLAS = {
   },
 };
 
-const vista = () => (location.hash.slice(1) in PANTALLAS ? location.hash.slice(1) : 'sala');
+const vista = () => (location.hash.slice(1) in PANTALLAS || location.hash.slice(1) in MONTAR ? location.hash.slice(1) : 'sala');
 function pintar() {
   document.body.classList.toggle('quieto', !estado.ajustes.animaciones);
-  app.innerHTML = PANTALLAS[vista()]();
+  desmontar?.();
+  desmontar = null;
+  const v = vista();
+  if (v in MONTAR) desmontar = MONTAR[v](app, { estado, guardar, sonido, vibrar, avatar, esc, cabecera: cabecera(JUEGOS.find(j => j.id === v).nombre) });
+  else app.innerHTML = PANTALLAS[v]();
 }
 
 function abrir(html) {
@@ -128,6 +137,7 @@ const ACCIONES = {
   maquina(id) {
     const j = JUEGOS.find(x => x.id === id);
     sonido('encender'); vibrar(30);
+    if (j.listo) { location.hash = id; return; }
     abrir(`<div class="pantalla grande" style="--c:${j.color}">${icono(j.id)}</div><h2>${j.nombre}</h2>
       <p>${j.texto}</p><p class="nota">${quienes(j)} · ${j.ia ? 'con IA' : 'solo personas'}</p>
       <p class="aviso">En construcción: llega en la etapa ${j.etapa}.</p><button data-a="cerrar">Cerrar</button>`);
