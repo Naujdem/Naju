@@ -227,7 +227,7 @@ textarea { width: 100%; background: #0b0718; color: #f3f0ff; border: 1px solid #
 .parques .tablero { width: calc(100% + 28px); max-width: 520px; margin: 0 -14px; background: none; filter: drop-shadow(0 6px 10px #0009); }
 .parques .tablero .viva { animation: none; }
 .parques .tablero .viva .pin { animation: saltar .7s ease-in-out infinite; }
-.parques .tablero .aro { fill: #fff6; stroke: #1a1030; stroke-width: 1.1; stroke-dasharray: 3.5 2.3; animation: girar-aro 1.5s linear infinite; }
+.parques .tablero .aro { fill: none; stroke: #1a1030; stroke-width: 1.3; stroke-dasharray: 3.5 2.3; animation: girar-aro 1.5s linear infinite; }
 @keyframes girar-aro { to { stroke-dashoffset: -23.2 } }
 @keyframes saltar { 50% { transform: translateY(-2.5px) } }
 .parques .puestos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
