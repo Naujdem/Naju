@@ -206,3 +206,9 @@ textarea { width: 100%; background: #0b0718; color: #f3f0ff; border: 1px solid #
 .mano .pieza:disabled { opacity: .4; }
 .mano .pieza .ficha-d { width: 32px; height: 64px; display: block; }
 .mano .pieza.elegida { border-color: #ff4fa3; box-shadow: 0 0 10px #ff4fa3; }
+
+.tablero { width: 100%; max-width: 420px; margin: 0 auto; background: #24164a; border-radius: 10px; }
+.tablero text { font: 700 6.5px system-ui; fill: #141024; text-anchor: middle; pointer-events: none; }
+.tablero .viva { cursor: pointer; animation: latir 1s infinite; }
+@keyframes latir { 50% { opacity: .55 } }
+.dados button[data-d] { flex: 0 0 64px; font-size: 44px; line-height: 1; padding: 0; }

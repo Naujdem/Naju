@@ -77,7 +77,13 @@ Baraja española de 40 cartas. De mayor a menor: as (11), tres (10), rey (4), ca
 - Gana quien se quede sin fichas o, si se tranca, quien tenga menos puntos.
 
 ## Parqués
-4 fichas por jugador y dos dados. Se sale de la cárcel con pares. Caer sobre una ficha rival la devuelve a la cárcel, salvo en los seguros. Gana quien lleve sus 4 fichas a la meta.
+4 fichas por jugador y dos dados. Vuelta de 68 casillas y 8 de cielo.
+
+- Se sale de la cárcel con pares, y salen todas. Con todas adentro hay tres intentos.
+- Cada dado mueve una ficha (las dos veces la misma, si se quiere). Con par se vuelve a lanzar; con tres pares seguidos se corona una ficha.
+- Caer sobre un rival lo devuelve a la cárcel, salvo en seguros y salidas. Al salir se come a quien esté en la salida propia.
+- Para coronar hace falta el número justo. Gana quien corone sus 4 fichas.
+- Por ahora no se sopla.
 
 ## Memoria
 Cartas boca abajo con plantas y animales de Colombia. Quien forma pareja se la queda y repite. Gana quien tenga más parejas.

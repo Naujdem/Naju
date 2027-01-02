@@ -2,7 +2,7 @@
 import { selector, elegirPuesto, quienes, anotar } from './puestos.js';
 
 // logica: { nuevo, aplicar, vista, jugadaIA }. crear: arma la pantalla de la mesa.
-export function montarMesaDeCartas(raiz, app, { juego, logica, crear, intro, ultimo, pausaIA = 1100, alFinal }) {
+export function montarMesaDeCartas(raiz, app, { juego, logica, crear, intro, ultimo, pausaIA = 1100, alFinal, abierto = false }) {
   const { estado, esc, sonido } = app;
   let espera, mesa = null, e = null, visible = 0, anotada = '', jugadores = [], personas = 1;
   const inicial = () => (personas === 1 ? 0 : -1); // -1: no se ve ninguna mano
@@ -30,7 +30,9 @@ export function montarMesaDeCartas(raiz, app, { juego, logica, crear, intro, ult
 
   function refrescar() {
     clearTimeout(espera);
-    if (personas > 1 && visible !== e.turno) visible = -1;
+    // abierto: no hay nada que esconder, así que no hace falta pasar tapado.
+    if (abierto) visible = e.turno < personas ? e.turno : -1;
+    else if (personas > 1 && visible !== e.turno) visible = -1;
     mesa.actualizar(logica.vista(e, visible));
     const nodo = raiz.lastElementChild;
     if (e.fase === 'fin') {

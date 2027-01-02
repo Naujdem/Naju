@@ -38,7 +38,7 @@ Sala de minijuegos retro para jugar en el celular, pensada sobre todo para dos p
 - [ ] **3. Conexión (hasta 4, un celular de anfitrión):** QR sin datos y online con código, probada con batalla naval (hecha, falta probarla en celulares; el hockey ya se juega entre dos celulares)
 - [ ] **4. Huye de la Candileja** (hecho en un celular, falta probarlo)
 - [ ] **5. Cartas**: Espantada y naipe (51, continental, tute)
-- [ ] **6. Tablero:** dominó (hecho, falta probarlo), Parqués, memoria (hecha)
+- [ ] **6. Tablero:** dominó, Parqués (hecho, falta probarlo), memoria
 - [ ] **7.** Stop, adivina el dibujo, tejo
 - [ ] **8. Pulido:** logros, sonidos, animaciones, APK opcional
 
