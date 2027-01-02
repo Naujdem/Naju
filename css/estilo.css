@@ -234,3 +234,9 @@ textarea { width: 100%; background: #0b0718; color: #f3f0ff; border: 1px solid #
 .dibujo form[hidden] { display: none; }
 .dibujo form input { text-transform: none; }
 .palabra { font-size: 22px; letter-spacing: 1px; }
+
+.cancha { width: 100%; max-width: 360px; margin: 0 auto; border-radius: 12px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.cancha text { fill: #ffe14d; }
+.cancha .listo { animation: latir 1s infinite; }
+.cancha .vuela { animation: lanzar .45s ease-out; }
+@keyframes lanzar { from { translate: var(--dx) var(--dy) } }

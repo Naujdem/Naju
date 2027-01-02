@@ -99,4 +99,8 @@ Una persona escoge una de tres palabras y la dibuja; las demás adivinan antes d
 En un solo celular se adivina en voz alta y quien dibuja marca quién acertó.
 
 ## Tejo
-Por turnos se lanza deslizando el dedo, controlando fuerza y dirección. Puntúa el tejo más cercano al bocín, y reventar mecha vale más.
+Por turnos se lanza deslizando el dedo, controlando fuerza y dirección. Cada quien lanza 2 veces por mano.
+
+- Reventar mecha: 3. Embocinada (dentro del bocín): 6. Moñona (las dos a la vez): 9.
+- Si en la mano nadie hace puntos así, el tejo más cercano al bocín vale 1.
+- Gana quien llegue a 21; con empate arriba, se sigue.

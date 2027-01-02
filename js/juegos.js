@@ -12,5 +12,5 @@ export const JUEGOS = [
   { id: 'memoria', listo: true, nombre: 'Memoria', de: 2, a: 4, ia: true, etapa: 6, color: '#3dffd0', texto: 'Parejas de plantas y animales de Colombia.' },
   { id: 'stop', listo: true, nombre: 'Stop', de: 2, a: 4, ia: false, etapa: 7, color: '#ff6b6b', texto: 'Una letra, cinco categorías y el que termine grita Stop.' },
   { id: 'dibujo', listo: true, nombre: 'Adivina el dibujo', de: 2, a: 4, ia: false, etapa: 7, color: '#ffa8e2', texto: 'Uno dibuja y los demás adivinan.' },
-  { id: 'tejo', nombre: 'Tejo', de: 2, a: 4, ia: true, etapa: 7, color: '#d6ff4d', texto: 'Lanza con el dedo y revienta las mechas.' },
+  { id: 'tejo', listo: true, nombre: 'Tejo', de: 2, a: 4, ia: true, etapa: 7, color: '#d6ff4d', texto: 'Lanza con el dedo y revienta las mechas.' },
 ];
