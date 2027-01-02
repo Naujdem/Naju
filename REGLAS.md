@@ -94,7 +94,9 @@ Sale una letra y se llenan las categorías (nombre, animal, fruta, ciudad, cosa)
 Al revisar, se puede anular la palabra de otro que no valga. En un solo celular se escribe por turnos, con 60 segundos cada quien.
 
 ## Adivina el dibujo
-Una persona dibuja una palabra y las demás adivinan antes de que se acabe el tiempo.
+Una persona escoge una de tres palabras y la dibuja; las demás adivinan antes de 90 segundos. Quien acierta gana 100 más los segundos que sobren, y quien dibuja la mitad. Cada quien dibuja dos veces.
+
+En un solo celular se adivina en voz alta y quien dibuja marca quién acertó.
 
 ## Tejo
 Por turnos se lanza deslizando el dedo, controlando fuerza y dirección. Puntúa el tejo más cercano al bocín, y reventar mecha vale más.

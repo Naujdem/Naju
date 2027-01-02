@@ -24,13 +24,15 @@ import { parques } from './parques-logica.js';
 import { crearParques } from './parques.js';
 import { stop } from './stop-logica.js';
 import { crearStop } from './stop.js';
+import { dibujo } from './dibujo-logica.js';
+import { crearDibujo } from './dibujo.js';
 import { crearLobby } from './lobby.js';
 import { parear } from './qr.js';
 
 // Los juegos que ya se pueden jugar entre celulares.
-export const EN_RED = { naval, hockey, cuatro, memoria, espantada, naipe, continental, tute, domino, parques, stop };
-const PANTALLA = { naval: crearNaval, cuatro: crearCuatro, memoria: crearMemoria, espantada: crearEspantada, naipe: crearNaipe, continental: crearContinental, tute: crearTute, domino: crearDomino, parques: crearParques, stop: crearStop };
-const NOMBRES = { naval: 'Batalla naval', hockey: 'Hockey de aire', cuatro: 'Cuatro en línea', memoria: 'Memoria', espantada: 'Espantada', naipe: 'Naipe: 51', continental: 'Continental', tute: 'Tute', domino: 'Dominó', parques: 'Parqués', stop: 'Stop' };
+export const EN_RED = { naval, hockey, cuatro, memoria, espantada, naipe, continental, tute, domino, parques, stop, dibujo };
+const PANTALLA = { naval: crearNaval, cuatro: crearCuatro, memoria: crearMemoria, espantada: crearEspantada, naipe: crearNaipe, continental: crearContinental, tute: crearTute, domino: crearDomino, parques: crearParques, stop: crearStop, dibujo: crearDibujo };
+const NOMBRES = { naval: 'Batalla naval', hockey: 'Hockey de aire', cuatro: 'Cuatro en línea', memoria: 'Memoria', espantada: 'Espantada', naipe: 'Naipe: 51', continental: 'Continental', tute: 'Tute', domino: 'Dominó', parques: 'Parqués', stop: 'Stop', dibujo: 'Adivina el dibujo' };
 
 export function crearJuntos(app) {
   const { estado, guardar, sonido, vibrar, esc, avatar } = app;

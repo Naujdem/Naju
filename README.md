@@ -39,7 +39,7 @@ Sala de minijuegos retro para jugar en el celular, pensada sobre todo para dos p
 - [ ] **4. Huye de la Candileja** (hecho en un celular, falta probarlo)
 - [ ] **5. Cartas**: Espantada y naipe (51, continental, tute)
 - [ ] **6. Tablero:** dominó, Parqués (hecho, falta probarlo), memoria
-- [ ] **7.** Stop (hecho, falta probarlo), adivina el dibujo, tejo
+- [ ] **7.** Stop, adivina el dibujo (hecho, falta probarlo), tejo
 - [ ] **8. Pulido:** logros, sonidos, animaciones, APK opcional
 
 Cada juego se termina y se prueba en celulares reales antes de pasar al siguiente.
