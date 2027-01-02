@@ -224,7 +224,24 @@ textarea { width: 100%; background: #0b0718; color: #f3f0ff; border: 1px solid #
 .tablero text { font: 700 6.5px system-ui; fill: #141024; text-anchor: middle; pointer-events: none; }
 .tablero .viva { cursor: pointer; animation: latir 1s infinite; }
 @keyframes latir { 50% { opacity: .55 } }
-.dados button[data-d] { flex: 0 0 64px; font-size: 44px; line-height: 1; padding: 0; }
+.dados button[data-d] { flex: 0 0 64px; display: grid; place-items: center; padding: 4px; }
+.dados button[data-d] svg { width: 48px; height: 48px; fill: #141024; }
+.dados button[data-d] rect { fill: #fbf7ee; stroke: #b9aedd; stroke-width: 1.5; }
+.dados button[data-d]:disabled { opacity: .5; }
+.dados button[data-d][aria-pressed=true] { background: #ffe14d33; }
+.parques .tablero { width: calc(100% + 20px); max-width: 500px; margin: 0 -10px; box-shadow: 0 0 16px #8c5cff55; }
+.parques .tablero .dueno { font: 700 7px system-ui; text-anchor: middle; }
+.parques .tablero .viva { animation: none; }
+.parques .tablero .aro { fill: none; stroke: #141024; stroke-width: 1.4; stroke-dasharray: 3.5 2.3; animation: girar-aro 1.5s linear infinite; }
+@keyframes girar-aro { to { stroke-dashoffset: -23.2 } }
+.parques .jugadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 6px; }
+.parques .jugadores span { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 6px 4px; border: 2px solid transparent; border-radius: 10px; background: #1c1138; color: var(--c); font-size: 13px; }
+.parques .jugadores span.toca { border-color: var(--c); box-shadow: 0 0 10px var(--c); }
+.parques .jugadores b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.parques .jugadores i { display: flex; gap: 3px; }
+.parques .jugadores u { width: 9px; height: 9px; border: 1.5px solid var(--c); border-radius: 50%; text-decoration: none; }
+.parques .jugadores u.llena { background: var(--c); }
+@media (prefers-reduced-motion: reduce) { .parques .tablero .aro { animation: none; } }
 
 .letra { font: 56px Pixel, monospace; color: #ffe14d; }
 .reloj { font: 16px Pixel, monospace; color: #35e0ff; }
