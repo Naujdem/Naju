@@ -212,3 +212,15 @@ textarea { width: 100%; background: #0b0718; color: #f3f0ff; border: 1px solid #
 .tablero .viva { cursor: pointer; animation: latir 1s infinite; }
 @keyframes latir { 50% { opacity: .55 } }
 .dados button[data-d] { flex: 0 0 64px; font-size: 44px; line-height: 1; padding: 0; }
+
+.letra { font: 56px Pixel, monospace; color: #ffe14d; }
+.reloj { font: 16px Pixel, monospace; color: #35e0ff; }
+.stop label { justify-content: space-between; }
+.stop label input { width: 68%; flex: none; text-transform: none; }
+.respuesta { display: grid; grid-template-columns: 90px 1fr 40px; gap: 8px; align-items: center; text-align: left; }
+.respuesta:disabled { opacity: .8; }
+.respuesta small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #b9aedd; }
+.respuesta span { overflow-wrap: anywhere; }
+.respuesta b { text-align: right; color: #6dff8b; }
+.respuesta.anulada span { text-decoration: line-through; opacity: .6; }
+.respuesta.anulada b { color: #d2486f; }

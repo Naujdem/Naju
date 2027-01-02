@@ -24,7 +24,7 @@ Sala de minijuegos retro para jugar en el celular, pensada sobre todo para dos p
 | Dominó | 2 a 4 | Sí |
 | Parqués | 2 a 4 | Sí |
 | Memoria | 2 a 4 | Sí |
-| Stop | 2 a 4 | Por definir |
+| Stop | 2 a 4 | No, solo personas |
 | Adivina el dibujo | 2 a 4 | No, solo personas |
 | Tejo | 2 a 4 | Sí |
 
@@ -39,7 +39,7 @@ Sala de minijuegos retro para jugar en el celular, pensada sobre todo para dos p
 - [ ] **4. Huye de la Candileja** (hecho en un celular, falta probarlo)
 - [ ] **5. Cartas**: Espantada y naipe (51, continental, tute)
 - [ ] **6. Tablero:** dominó, Parqués (hecho, falta probarlo), memoria
-- [ ] **7.** Stop, adivina el dibujo, tejo
+- [ ] **7.** Stop (hecho, falta probarlo), adivina el dibujo, tejo
 - [ ] **8. Pulido:** logros, sonidos, animaciones, APK opcional
 
 Cada juego se termina y se prueba en celulares reales antes de pasar al siguiente.

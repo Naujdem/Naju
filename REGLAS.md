@@ -89,7 +89,9 @@ Baraja española de 40 cartas. De mayor a menor: as (11), tres (10), rey (4), ca
 Cartas boca abajo con plantas y animales de Colombia. Quien forma pareja se la queda y repite. Gana quien tenga más parejas.
 
 ## Stop
-Sale una letra y se llenan las categorías (nombre, animal, fruta, ciudad, cosa). El primero en terminar dice "Stop". Única: 100 puntos; repetida: 50; vacía: 0.
+Sale una letra y se llenan las categorías (nombre, animal, fruta, ciudad, cosa). El primero en llenar las cinco dice "Stop" y se recoge lo que tengan los demás. Única: 100 puntos; repetida: 50; vacía o con otra letra: 0. Son 5 letras.
+
+Al revisar, se puede anular la palabra de otro que no valga. En un solo celular se escribe por turnos, con 60 segundos cada quien.
 
 ## Adivina el dibujo
 Una persona dibuja una palabra y las demás adivinan antes de que se acabe el tiempo.
