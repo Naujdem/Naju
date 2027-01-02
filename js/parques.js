@@ -2,7 +2,8 @@
 import * as P from './parques-logica.js';
 import { montarMesaDeCartas } from './mesa.js';
 
-const COLOR = ['#ff4fa3', '#35e0ff', '#ffe14d', '#6dff8b']; // por silla: abajo, derecha, arriba, izquierda
+const COLOR = ['#ff4fa3', '#22c3ff', '#ffc61a', '#35d96a']; // por silla: abajo, derecha, arriba, izquierda
+const OSCURO = ['#a81361', '#0a5f9e', '#a86a00', '#12783a'];
 // Puntos de cada cara del dado, en una rejilla de 3 x 3.
 const PUNTOS = ['', '4', '2 6', '2 4 6', '0 2 6 8', '0 2 4 6 8', '0 2 3 5 6 8'];
 const dibujarDado = n => `<svg viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="6"/>${PUNTOS[n].split(' ').map(i => `<circle cx="${8 + (i % 3) * 7}" cy="${8 + Math.floor(i / 3) * 7}" r="2.7"/>`).join('')}</svg>`;
@@ -27,28 +28,31 @@ const centro = ([x, y]) => [x * 10 + 5, y * 10 + 5];
 const celda = ([x, y], relleno) => `<rect x="${x * 10 + .4}" y="${y * 10 + .4}" width="9.2" height="9.2" rx="1.8" fill="${relleno}"/>`;
 const ESTRELLA = 'M0-3.6 1-1.2 3.5-1.1 1.6.6 2.2 3 0 1.7-2.2 3-1.6.6-3.5-1.1-1-1.2Z';
 
-// La parte que no cambia: cárceles, camino, cielos y centro.
-function fondoTablero(n, nombres) {
+// La parte que no cambia: marco, cárceles, camino, cielos y centro.
+function fondoTablero(n) {
   const sillas = Array.from({ length: n }, (_, j) => P.silla(n, j));
+  // Un brillo por color: lo usan las cárceles y las fichas.
+  const brillos = COLOR.map((c, k) => `<radialGradient id="pq${k}" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="${OSCURO[k]}"/></radialGradient>`).join('');
   const carceles = CARCELES.map(([cx, cy], k) => {
-    const j = sillas.indexOf(k), x = cx * 10 - 34, y = cy * 10 - 34;
-    const puestos = [0, 1, 2, 3].map(f => `<circle cx="${cx * 10 + 5 + (f % 2 ? 12 : -12)}" cy="${cy * 10 + 5 + (f > 1 ? 12 : -12)}" r="7.5" fill="#0b0718" stroke="${COLOR[k]}" stroke-width="1" stroke-dasharray="2.5 2"/>`).join('');
-    return `<g opacity="${j < 0 ? .3 : 1}"><rect x="${x}" y="${y}" width="78" height="78" rx="12" fill="${COLOR[k]}"/><rect x="${x + 4}" y="${y + 4}" width="70" height="70" rx="9" fill="#1b1036"/>${puestos}${j < 0 ? '' : `<text class="dueno" x="${cx * 10 + 5}" y="${cy * 10 + 7}" style="fill:${COLOR[k]}">${nombres[j]}</text>`}</g>`;
+    const x = cx * 10 + 5, y = cy * 10 + 5;
+    const puestos = [0, 1, 2, 3].map(f => `<circle cx="${x + (f % 2 ? 12 : -12)}" cy="${y + (f > 1 ? 12 : -12)}" r="7" fill="${COLOR[k]}" opacity=".45" stroke="${OSCURO[k]}" stroke-width="1"/>`).join('');
+    return `<g opacity="${sillas.includes(k) ? 1 : .4}"><rect x="${x - 40}" y="${y - 40}" width="80" height="80" rx="8" fill="url(#pq${k})"/><circle cx="${x}" cy="${y}" r="31" fill="#fffdf6" stroke="${OSCURO[k]}" stroke-width="2.5"/>${puestos}</g>`;
   }).join('');
   const camino = RECORRIDO.map((xy, c) => {
     const k = Math.floor(c / 17), salida = c % 17 === 5, [x, y] = centro(xy);
-    return celda(xy, salida ? COLOR[k] : '#fbf7ee') + (salida ? `<circle cx="${x}" cy="${y}" r="3" fill="none" stroke="#141024" stroke-width="1.2"/>`
-      : P.segura(c) ? `<path d="${ESTRELLA}" transform="translate(${x} ${y})" fill="#8c81b5"/>` : '');
+    return celda(xy, salida ? COLOR[k] : '#fffdf6') + (salida ? `<path d="M-3 2.5 0-3 3 2.5Z" transform="translate(${x} ${y}) rotate(${-90 * k})" fill="#fff"/>`
+      : P.segura(c) ? `<circle cx="${x}" cy="${y}" r="4" fill="#ffd23f"/><path d="${ESTRELLA}" transform="translate(${x} ${y})" fill="#fff"/>` : '');
   }).join('');
   const cielos = [0, 1, 2, 3].map(k => Array.from({ length: 8 }, (_, i) => celda(girar([9, 17 - i], k), COLOR[k])).join('')).join('');
   // Un triángulo por silla, mirando hacia su cielo.
-  const meta = [[0, '87,103 103,103'], [1, '103,103 103,87'], [2, '103,87 87,87'], [3, '87,87 87,103']]
-    .map(([k, borde]) => `<polygon points="95,95 ${borde}" fill="${COLOR[k]}" stroke="#141024" stroke-width=".8"/>`).join('');
-  return `<rect x="1" y="1" width="188" height="188" rx="9" fill="#2a1a52"/>${carceles}${camino}${cielos}${meta}`;
+  const meta = [[0, '85,105 105,105'], [1, '105,105 105,85'], [2, '105,85 85,85'], [3, '85,85 85,105']]
+    .map(([k, borde]) => `<polygon points="95,95 ${borde}" fill="url(#pq${k})" stroke="#fff" stroke-width=".8"/>`).join('');
+  return `<defs>${brillos}<linearGradient id="pqmarco" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset=".5" stop-color="#d59a2a"/><stop offset="1" stop-color="#8a5a12"/></linearGradient></defs>
+    <rect x="-7" y="-7" width="204" height="204" rx="14" fill="url(#pqmarco)"/><rect x="-1.5" y="-1.5" width="193" height="193" rx="6" fill="#3b2a6e"/>${carceles}${camino}${cielos}${meta}`;
 }
 
-// Una ficha con forma de peón, centrada en (0, 0).
-const peon = (color, num) => `<ellipse cy="4.6" rx="5.6" ry="2.1" fill="#0007"/><circle r="5.4" fill="${color}" stroke="#141024" stroke-width="1"/><circle r="3.5" fill="#fff"/><ellipse cx="-1.8" cy="-3.6" rx="1.8" ry=".8" fill="#fff9"/><text y="2.2">${num}</text>`;
+// Una ficha en forma de pin: la punta queda en la casilla.
+const peon = (k, num) => `<ellipse cy="4" rx="4.6" ry="1.8" fill="#0006"/><path d="M0 4.5C-2 1-6.2-1.4-6.2-6A6.2 6.2 0 0 1 6.2-6C6.2-1.4 2 1 0 4.5Z" fill="url(#pq${k})" stroke="#1a1030" stroke-width=".9"/><circle cy="-6" r="3.6" fill="#fff"/><text y="-3.7">${num}</text>`;
 
 // Dónde queda cada ficha en el dibujo; las que comparten casilla se corren un poco.
 function sitios(fichas) {
@@ -60,14 +64,15 @@ function sitios(fichas) {
   }));
 }
 
-function tablero(v, colorDe, activas, nombres) {
+function tablero(v, activas) {
+  const n = v.fichas.length;
   const donde = sitios(v.fichas);
   const fichas = donde.flatMap((fs, j) => fs.map(([x, y], f) => {
     const viva = j === v.turno && activas.includes(f);
-    return { viva, svg: `<g transform="translate(${x} ${y})" ${viva ? `data-f="${f}" class="viva"` : ''}><g data-peon="${j}-${f}">${viva ? '<circle r="9" fill="transparent"/><circle class="aro" r="7.4"/>' : ''}${peon(colorDe(j), f + 1)}</g></g>` };
+    return { viva, y, svg: `<g transform="translate(${x} ${y})" ${viva ? `data-f="${f}" class="viva"` : ''}><g data-peon="${j}-${f}">${viva ? '<circle cy="-3" r="10" fill="transparent"/><ellipse class="aro" cy="3.5" rx="7.5" ry="3.8"/>' : ''}<g class="pin">${peon(P.silla(n, j), f + 1)}</g></g></g>` };
   }));
-  // Las que se pueden mover van encima.
-  return `<svg class="tablero" viewBox="0 0 190 190" role="img" aria-label="Tablero de parqués">${fondoTablero(v.fichas.length, nombres)}${fichas.sort((a, b) => a.viva - b.viva).map(x => x.svg).join('')}</svg>`;
+  // Las de abajo tapan a las de arriba, y las que se pueden mover van encima de todas.
+  return `<svg class="tablero" viewBox="-7 -7 204 204" role="img" aria-label="Tablero de parqués">${fondoTablero(n)}${fichas.sort((a, b) => a.viva - b.viva || a.y - b.y).map(x => x.svg).join('')}</svg>`;
 }
 
 // Las casillas por las que pasa una ficha, para que camine en vez de saltar.
@@ -127,17 +132,33 @@ export function crearParques(nodo, { nombres, hacer, sonido, vibrar, esc }) {
     const activas = premio ? v.fichas[v.yo].flatMap((p, f) => (p >= 0 && p < P.META ? [f] : []))
       : v.movimientos.filter(m => m.d === dado).map(m => m.f);
     const donde = p => (p === P.CARCEL ? 'cárcel' : p === P.META ? 'coronada' : p > 63 ? `cielo, a ${P.META - p}` : `a ${P.META - p}`);
+    // Cada jugador tiene su puesto junto a su cárcel, y los dados salen ahí.
+    const puesto = silla => {
+      const j = nombres.findIndex((_, i) => P.silla(nombres.length, i) === silla);
+      if (j < 0) return '<div></div>';
+      const toca = !fin && v.turno === j, tiro = !toca && v.noticia?.j === j && v.noticia.dados;
+      const k = v.fichas[j].filter(p => p === P.META).length;
+      let dados = '';
+      if (toca && meToca && v.etapa === 'lanzar') {
+        dados = `<button class="dados lanzar" data-e="lanzar" aria-label="Lanzar los dados">${[0, 1].map(d => dibujarDado(v.dados?.[d] ?? 5 + d)).join('')}<small>¡Lanza!</small></button>`;
+      } else if (toca && meToca && v.etapa === 'mover') {
+        dados = `<div class="dados">${[0, 1].map(d => `<button data-d="${d}" aria-pressed="${d === dado}" aria-label="Dado ${v.dados[d]}" ${v.movimientos.some(m => m.d === d) ? '' : 'disabled'}>${dibujarDado(v.dados[d])}</button>`).join('')}</div>`;
+      } else if (tiro || (toca && v.dados && v.etapa !== 'lanzar')) {
+        dados = `<div class="dados ${toca ? '' : 'pasado'}">${(tiro || v.dados).map(dibujarDado).join('')}</div>`;
+      }
+      return `<div class="puesto ${toca ? 'toca' : ''} ${silla === 0 || silla === 1 ? 'derecha' : ''}" style="--c:${COLOR[silla]}">
+        <span aria-label="${esc(nombres[j])}: ${k} de 4 coronadas"><b>${esc(nombres[j])}</b><i>${[0, 1, 2, 3].map(i => `<u class="${i < k ? 'llena' : ''}"></u>`).join('')}</i></span>${dados}</div>`;
+    };
+    // Los botones de ficha solo hacen falta si dos se tapan en el tablero.
+    const apiladas = activas.length > 1 && new Set(activas.map(f => v.fichas[v.yo][f])).size < activas.length;
     nodo.innerHTML = `<div class="espantada parques">
       <h2 role="status" style="color:${fin ? colorDe(v.ganador) : colorDe(v.turno)}">${titulo}</h2>
-      <p class="jugadores">${nombres.map((n, j) => { const k = v.fichas[j].filter(p => p === P.META).length; return `<span class="${!fin && v.turno === j ? 'toca' : ''}" style="--c:${colorDe(j)}" aria-label="${esc(n)}: ${k} de 4 coronadas"><b>${esc(n)}</b><i>${[0, 1, 2, 3].map(i => `<u class="${i < k ? 'llena' : ''}"></u>`).join('')}</i></span>`; }).join('')}</p>
       <p class="aviso">${noticia()}</p>
-      ${tablero(v, colorDe, activas, nombres.map(esc))}
-      <div class="fila dados">
-        ${[0, 1].map(d => `<button data-d="${d}" aria-pressed="${v.etapa === 'mover' && d === dado}" aria-label="Dado ${v.dados?.[d] ?? ''}" ${v.movimientos.some(m => m.d === d) ? '' : 'disabled'}>${dibujarDado(v.dados?.[d] ?? 1)}</button>`).join('')}
-        <button class="principal" data-e="lanzar" ${meToca && v.etapa === 'lanzar' ? '' : 'disabled'}>Lanzar</button>
-      </div>
+      <div class="puestos">${puesto(2)}${puesto(1)}</div>
+      ${tablero(v, activas)}
+      <div class="puestos">${puesto(3)}${puesto(0)}</div>
       ${premio ? '<p class="nota">Tres pares: escoge la ficha que corona.</p>' : ''}
-      ${meToca && activas.length ? `<div class="fila">${activas.map(f => `<button data-f="${f}">Ficha ${f + 1}<br><small>${donde(v.fichas[v.yo][f])}</small></button>`).join('')}</div>` : ''}
+      ${meToca && apiladas ? `<div class="fila">${activas.map(f => `<button data-f="${f}">Ficha ${f + 1}<br><small>${donde(v.fichas[v.yo][f])}</small></button>`).join('')}</div>` : ''}
       ${fin ? '<button class="principal" data-e="revancha">Revancha</button>' : ''}
     </div>`;
   }
@@ -165,7 +186,7 @@ export function crearParques(nodo, { nombres, hacer, sonido, vibrar, esc }) {
       pintar();
       if (nuevaJugada && previas) animar(nodo, previas, v);
       if (nuevaJugada && TIROS.includes(v.noticia.que)) {
-        nodo.querySelectorAll('.dados button[data-d] svg').forEach((d, i) => d.animate(
+        nodo.querySelectorAll('.dados svg').forEach((d, i) => d.animate(
           [{ transform: 'rotate(0) scale(.6)' }, { transform: `rotate(${i ? -360 : 360}deg) scale(1.15)`, offset: .75 }, { transform: `rotate(${i ? -360 : 360}deg) scale(1)` }], 450));
       }
       previas = v.fichas;

@@ -224,24 +224,33 @@ textarea { width: 100%; background: #0b0718; color: #f3f0ff; border: 1px solid #
 .tablero text { font: 700 6.5px system-ui; fill: #141024; text-anchor: middle; pointer-events: none; }
 .tablero .viva { cursor: pointer; animation: latir 1s infinite; }
 @keyframes latir { 50% { opacity: .55 } }
-.dados button[data-d] { flex: 0 0 64px; display: grid; place-items: center; padding: 4px; }
-.dados button[data-d] svg { width: 48px; height: 48px; fill: #141024; }
-.dados button[data-d] rect { fill: #fbf7ee; stroke: #b9aedd; stroke-width: 1.5; }
-.dados button[data-d]:disabled { opacity: .5; }
-.dados button[data-d][aria-pressed=true] { background: #ffe14d33; }
-.parques .tablero { width: calc(100% + 20px); max-width: 500px; margin: 0 -10px; box-shadow: 0 0 16px #8c5cff55; }
-.parques .tablero .dueno { font: 700 7px system-ui; text-anchor: middle; }
+.parques .tablero { width: calc(100% + 20px); max-width: 500px; margin: 0 -10px; background: none; filter: drop-shadow(0 6px 10px #0009); }
 .parques .tablero .viva { animation: none; }
-.parques .tablero .aro { fill: none; stroke: #141024; stroke-width: 1.4; stroke-dasharray: 3.5 2.3; animation: girar-aro 1.5s linear infinite; }
+.parques .tablero .viva .pin { animation: saltar .7s ease-in-out infinite; }
+.parques .tablero .aro { fill: #fff6; stroke: #1a1030; stroke-width: 1.1; stroke-dasharray: 3.5 2.3; animation: girar-aro 1.5s linear infinite; }
 @keyframes girar-aro { to { stroke-dashoffset: -23.2 } }
-.parques .jugadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 6px; }
-.parques .jugadores span { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 6px 4px; border: 2px solid transparent; border-radius: 10px; background: #1c1138; color: var(--c); font-size: 13px; }
-.parques .jugadores span.toca { border-color: var(--c); box-shadow: 0 0 10px var(--c); }
-.parques .jugadores b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.parques .jugadores i { display: flex; gap: 3px; }
-.parques .jugadores u { width: 9px; height: 9px; border: 1.5px solid var(--c); border-radius: 50%; text-decoration: none; }
-.parques .jugadores u.llena { background: var(--c); }
-@media (prefers-reduced-motion: reduce) { .parques .tablero .aro { animation: none; } }
+@keyframes saltar { 50% { transform: translateY(-2.5px) } }
+.parques .puestos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.parques .puesto { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; min-height: 66px; padding: 5px 8px; background: #1c1138; border: 2px solid transparent; border-left: 6px solid var(--c); border-radius: 12px; }
+.parques .puesto.derecha { flex-direction: row-reverse; border-left-width: 2px; border-right: 6px solid var(--c); }
+.parques .puesto.toca { border-color: var(--c); box-shadow: 0 0 12px var(--c); }
+.parques .puesto > span { display: flex; flex-direction: column; gap: 4px; min-width: 0; color: var(--c); font-size: 13px; }
+.parques .puesto b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.parques .puesto i { display: flex; gap: 3px; }
+.parques .puesto u { width: 9px; height: 9px; border: 1.5px solid var(--c); border-radius: 50%; text-decoration: none; }
+.parques .puesto u.llena { background: var(--c); }
+.parques .dados { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; flex: none; }
+.parques .dados svg { width: 36px; height: 36px; fill: #1a1030; filter: drop-shadow(0 3px 0 #0008); }
+.parques .dados rect { fill: #fffdf6; stroke: #c9bfe8; stroke-width: 1.5; }
+.parques .dados button { min-height: 0; padding: 3px; display: grid; place-items: center; }
+.parques .dados button:disabled { opacity: .4; }
+.parques .dados button[aria-pressed=true] { background: #ffe14d55; border-color: #ffe14d; }
+.parques .dados.lanzar { background: #ff4fa3; border-color: #ff9ccc; width: 92px; gap: 4px; animation: llamar 1s ease-in-out infinite; }
+.parques .dados.lanzar { display: grid; grid-template-columns: 1fr 1fr; }
+.parques .dados small { grid-column: 1 / -1; color: #1a0718; font-weight: 700; font-size: 12px; line-height: 1.1; }
+.parques .dados.pasado { opacity: .6; }
+@keyframes llamar { 50% { scale: 1.07 } }
+@media (prefers-reduced-motion: reduce) { .parques .tablero .aro, .parques .tablero .viva .pin, .parques .dados.lanzar { animation: none; } }
 
 .letra { font: 56px Pixel, monospace; color: #ffe14d; }
 .reloj { font: 16px Pixel, monospace; color: #35e0ff; }
