@@ -1,18 +1,26 @@
 // La pantalla de la batalla naval. Sirve contra la IA y entre celulares: recibe una vista y manda acciones.
 import * as N from './naval-logica.js';
+import { barco } from './arte.js';
 
 export function crearNaval(nodo, { nombres, hacer, sonido, vibrar, esc }) {
-  let v = null, borrador = null, elegido = null, enviado = '', partida = '', visto = '';
+  let v = null, borrador = null, elegido = null, enviado = '', partida = '', visto = '', nuevoTiro = false;
 
   function barcosEn(flota) {
     const mapa = new Map();
-    flota?.forEach((b, i) => N.casillas(b, i).forEach((c, k) => mapa.set(c, { i, clase: `barco ${b.v ? 'v' : 'h'} ${k === 0 ? 'popa' : k === N.FLOTA[i][1] - 1 ? 'proa' : ''}` })));
+    flota?.forEach((b, i) => N.casillas(b, i).forEach(c => mapa.set(c, { i })));
     return mapa;
   }
-  const tablero = (clase, pinta) => `<div class="mar ${clase}">${[...Array(N.LADO * N.LADO).keys()].map(c => {
+  // Un dibujo por barco, encima de sus casillas.
+  const sitio = (c, ancho = 1, alto = 1) => `grid-area:${Math.floor(c / N.LADO) + 1}/${c % N.LADO + 1}/span ${alto}/span ${ancho}`;
+  function dibujo(i, b, extra = '') {
+    const largo = N.FLOTA[i][1];
+    return `<div class="nave ${extra}" style="${sitio(b.x + N.LADO * b.y, b.v ? 1 : largo, b.v ? largo : 1)}">${barco(i, largo, b.v)}</div>`;
+  }
+  const dibujos = (flota, extra = () => '') => (flota ?? []).map((b, i) => dibujo(i, b, extra(i, b))).join('');
+  const tablero = (clase, pinta, naves = '') => `<div class="mar ${clase}">${[...Array(N.LADO * N.LADO).keys()].map(c => {
     const [extra, dato, texto] = pinta(c);
-    return `<button class="${extra}" ${dato} aria-label="${'ABCDEFGHIJ'[c % N.LADO]}${Math.floor(c / N.LADO) + 1} ${texto}"></button>`;
-  }).join('')}</div>`;
+    return `<button class="${extra}" style="${sitio(c)}" ${dato} aria-label="${'ABCDEFGHIJ'[c % N.LADO]}${Math.floor(c / N.LADO) + 1} ${texto}"></button>`;
+  }).join('')}${naves}</div>`;
 
   function colocar() {
     borrador ??= N.flotaAlAzar();
@@ -21,8 +29,8 @@ export function crearNaval(nodo, { nombres, hacer, sonido, vibrar, esc }) {
     return `<p>${listo ? `Esperando a ${esc(nombres[1 - v.yo])}…` : 'Toca un barco y luego la casilla a donde va. Toca dos veces para girarlo.'}</p>
       ${tablero('', c => {
         const b = mapa.get(c);
-        return [b ? `${b.clase}${b.i === elegido ? ' elegido' : ''}` : '', `data-n="casilla" data-c="${c}"`, b ? N.FLOTA[b.i][0] : 'agua'];
-      })}
+        return [b ? `barco${b.i === elegido ? ' elegido' : ''}` : '', `data-n="casilla" data-c="${c}"`, b ? N.FLOTA[b.i][0] : 'agua'];
+      }, dibujos(borrador, i => i === elegido ? 'elegida' : ''))}
       ${listo ? '' : `<p class="nota">${elegido === null ? (v.rivalListo ? 'Tu rival ya está listo.' : '&nbsp;') : `${N.FLOTA[elegido][0]}, ${N.FLOTA[elegido][1]} casillas`}</p>
         <div class="fila"><button data-n="azar">Barajar</button><button data-n="girar">Girar</button><button class="principal" data-n="listo">¡Listo!</button></div>`}`;
   }
@@ -32,22 +40,27 @@ export function crearNaval(nodo, { nombres, hacer, sonido, vibrar, esc }) {
     const meToca = !fin && v.turno === v.yo;
     const tiros = new Map(v.mios.map(t => [t.c, t.toco]));
     const hundidas = new Set(v.hundidos.flatMap(h => h ?? []));
-    const rivales = barcosEn(v.rival);
     const propios = barcosEn(v.flota);
     const u = v.ultimo;
+    const golpe = j => nuevoTiro && u?.j === j ? ' nuevo' : '';
+    // Los rivales hundidos se dibujan a partir de sus casillas; al final se ven todos.
+    const caidos = v.hundidos.map((h, i) => h && dibujo(i, { x: h[0] % N.LADO, y: Math.floor(h[0] / N.LADO), v: h[1] - h[0] !== 1 }, 'perdida')).join('');
+    const aflote = (v.rival ?? []).map((b, i) => v.hundidos[i] ? '' : dibujo(i, b)).join('');
+    const quedan = `<div class="quedan">${N.FLOTA.map(([nombre, largo], i) => `<span class="${v.hundidos[i] ? 'fuera' : ''}" style="--l:${largo}" title="${nombre}${v.hundidos[i] ? ' (hundido)' : ''}">${barco(i, largo)}<small>${nombre}</small></span>`).join('')}</div>`;
     const noticia = !u ? '&nbsp;' : u.hundio !== null ? `¡Hundid${N.FLOTA[u.hundio][0].endsWith('a') ? 'a la' : 'o el'} ${N.FLOTA[u.hundio][0].toLowerCase()}!` : u.toco ? '¡Tocado!' : 'Agua.';
     return `<h2>${fin ? (v.ganador === v.yo ? '¡Ganaste!' : `Ganó ${esc(nombres[v.ganador])}`) : meToca ? 'Tu turno' : `Turno de ${esc(nombres[v.turno])}`}</h2>
       <p class="aviso" role="status">${noticia}</p>
       ${tablero(meToca ? 'rival activo' : 'rival', c => {
         const t = tiros.get(c);
-        const clase = hundidas.has(c) ? 'hundido' : t === true ? 'tocado' : t === false ? 'agua' : rivales.get(c)?.clase ?? '';
-        return [`${clase}${u?.j === v.yo && u.c === c ? ' ultimo' : ''}`, meToca && t === undefined ? `data-n="tiro" data-c="${c}"` : 'disabled', hundidas.has(c) ? 'hundido' : t === true ? 'tocado' : t === false ? 'agua' : ''];
-      })}
+        const clase = hundidas.has(c) ? 'hundido' : t === true ? 'tocado' : t === false ? 'agua' : '';
+        return [`${clase}${u?.j === v.yo && u.c === c ? ` ultimo${golpe(v.yo)}` : ''}`, meToca && t === undefined ? `data-n="tiro" data-c="${c}"` : 'disabled', hundidas.has(c) ? 'hundido' : t === true ? 'tocado' : t === false ? 'agua' : ''];
+      }, caidos + aflote)}
+      ${quedan}
       <h3>Tu flota</h3>
       ${tablero('propio', c => {
         const b = propios.get(c), dado = v.recibidos.includes(c);
-        return [`${b?.clase ?? ''} ${dado ? (b ? 'tocado' : 'agua') : ''}`, 'disabled', b ? N.FLOTA[b.i][0] : ''];
-      })}
+        return [`${b ? 'barco' : ''} ${dado ? (b ? 'tocado' : 'agua') : ''}${u && u.j !== v.yo && u.c === c ? ` ultimo${golpe(u.j)}` : ''}`, 'disabled', b ? N.FLOTA[b.i][0] : ''];
+      }, dibujos(v.flota, (i, b) => N.casillas(b, i).every(c => v.recibidos.includes(c)) ? 'perdida' : ''))}
       ${fin ? '<button class="principal" data-n="revancha">Revancha</button>' : ''}`;
   }
 
@@ -94,8 +107,10 @@ export function crearNaval(nodo, { nombres, hacer, sonido, vibrar, esc }) {
         sonido(v.fase === 'fin' ? 'fin' : v.ultimo.hundio !== null ? 'gol' : v.ultimo.toco ? 'golpe' : 'pared');
         if (v.ultimo.toco) vibrar(v.ultimo.hundio !== null ? 200 : 80);
       }
+      nuevoTiro = !!marca && marca !== visto;
       visto = marca;
       pintar();
+      nuevoTiro = false;
     },
     quitar() { nodo.removeEventListener('click', tocar); },
   };
