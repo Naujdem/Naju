@@ -224,7 +224,7 @@ textarea { width: 100%; background: #0b0718; color: #f3f0ff; border: 1px solid #
 .tablero text { font: 700 6.5px system-ui; fill: #141024; text-anchor: middle; pointer-events: none; }
 .tablero .viva { cursor: pointer; animation: latir 1s infinite; }
 @keyframes latir { 50% { opacity: .55 } }
-.parques .tablero { width: calc(100% + 20px); max-width: 500px; margin: 0 -10px; background: none; filter: drop-shadow(0 6px 10px #0009); }
+.parques .tablero { width: calc(100% + 28px); max-width: 520px; margin: 0 -14px; background: none; filter: drop-shadow(0 6px 10px #0009); }
 .parques .tablero .viva { animation: none; }
 .parques .tablero .viva .pin { animation: saltar .7s ease-in-out infinite; }
 .parques .tablero .aro { fill: #fff6; stroke: #1a1030; stroke-width: 1.1; stroke-dasharray: 3.5 2.3; animation: girar-aro 1.5s linear infinite; }
@@ -243,12 +243,14 @@ textarea { width: 100%; background: #0b0718; color: #f3f0ff; border: 1px solid #
 .parques .dados svg { width: 36px; height: 36px; fill: #1a1030; filter: drop-shadow(0 3px 0 #0008); }
 .parques .dados rect { fill: #fffdf6; stroke: #c9bfe8; stroke-width: 1.5; }
 .parques .dados button { min-height: 0; padding: 3px; display: grid; place-items: center; }
-.parques .dados button:disabled { opacity: .4; }
-.parques .dados button[aria-pressed=true] { background: #ffe14d55; border-color: #ffe14d; }
 .parques .dados.lanzar { background: #ff4fa3; border-color: #ff9ccc; width: 92px; gap: 4px; animation: llamar 1s ease-in-out infinite; }
 .parques .dados.lanzar { display: grid; grid-template-columns: 1fr 1fr; }
 .parques .dados small { grid-column: 1 / -1; color: #1a0718; font-weight: 700; font-size: 12px; line-height: 1.1; }
-.parques .dados.pasado { opacity: .6; }
+.parques .dados.pasado, .parques .dados .usado { opacity: .35; }
+.parques .dados .usado { display: flex; }
+.parques .tablero .num { font: 600 5px system-ui; }
+.parques .tablero .globo [data-d] { cursor: pointer; }
+.parques .tablero .globo text { font: 800 14px system-ui; }
 @keyframes llamar { 50% { scale: 1.07 } }
 @media (prefers-reduced-motion: reduce) { .parques .tablero .aro, .parques .tablero .viva .pin, .parques .dados.lanzar { animation: none; } }
 
