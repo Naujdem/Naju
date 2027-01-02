@@ -2,7 +2,8 @@
 import * as P from './parques-logica.js';
 import { montarMesaDeCartas } from './mesa.js';
 
-const COLOR = ['#ff4fa3', '#35e0ff', '#ffe14d', '#6dff8b']; // por silla: abajo, derecha, arriba, izquierda
+const COLOR = ['#ff4fa3', '#22c3ff', '#ffc61a', '#35d96a']; // por silla: abajo, derecha, arriba, izquierda
+const OSCURO = ['#a81361', '#0a5f9e', '#a86a00', '#12783a'];
 // Puntos de cada cara del dado, en una rejilla de 3 x 3.
 const PUNTOS = ['', '4', '2 6', '2 4 6', '0 2 6 8', '0 2 4 6 8', '0 2 3 5 6 8'];
 const dibujarDado = n => `<svg viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="6"/>${PUNTOS[n].split(' ').map(i => `<circle cx="${8 + (i % 3) * 7}" cy="${8 + Math.floor(i / 3) * 7}" r="2.7"/>`).join('')}</svg>`;
@@ -23,51 +24,85 @@ export function lugar(n, j, p, f) {
   return p > 63 ? girar([9, 17 - (p - 64)], k) : RECORRIDO[P.casilla(n, j, p)];
 }
 
-const centro = ([x, y]) => [x * 10 + 5, y * 10 + 5];
-const celda = ([x, y], relleno) => `<rect x="${x * 10 + .4}" y="${y * 10 + .4}" width="9.2" height="9.2" rx="1.8" fill="${relleno}"/>`;
+// El dibujo no es una cuadrícula pareja: los carriles son anchos y las casillas cortas, como en un tablero de verdad.
+const LARGO = 10, ANCHO = 23, CARCEL = 8 * LARGO, LADO = 2 * CARCEL + 3 * ANCHO, MEDIO = LADO / 2;
+const medida = g => (g >= 8 && g <= 10 ? ANCHO : LARGO);
+const inicio = g => (g < 8 ? g * LARGO : g <= 10 ? CARCEL + (g - 8) * ANCHO : CARCEL + 3 * ANCHO + (g - 11) * LARGO);
+const centro = ([x, y]) => [inicio(x) + medida(x) / 2, inicio(y) + medida(y) / 2];
+const celda = ([x, y], relleno) => `<rect x="${inicio(x)}" y="${inicio(y)}" width="${medida(x)}" height="${medida(y)}" fill="${relleno}" stroke="#6b6480" stroke-width=".5"/>`;
 const ESTRELLA = 'M0-3.6 1-1.2 3.5-1.1 1.6.6 2.2 3 0 1.7-2.2 3-1.6.6-3.5-1.1-1-1.2Z';
+const carcelEn = k => [CARCELES[k][0] > 9 ? LADO - CARCEL / 2 : CARCEL / 2, CARCELES[k][1] > 9 ? LADO - CARCEL / 2 : CARCEL / 2];
+// Igual que girar, pero alrededor del centro del dibujo.
+const vuelta = ([x, y], k) => (k ? vuelta([y, LADO - x], k - 1) : [x, y]);
 
-// La parte que no cambia: cárceles, camino, cielos y centro.
-function fondoTablero(n, nombres) {
+// La parte que no cambia: marco, cárceles, camino, cielos y centro.
+function fondoTablero(n) {
   const sillas = Array.from({ length: n }, (_, j) => P.silla(n, j));
-  const carceles = CARCELES.map(([cx, cy], k) => {
-    const j = sillas.indexOf(k), x = cx * 10 - 34, y = cy * 10 - 34;
-    const puestos = [0, 1, 2, 3].map(f => `<circle cx="${cx * 10 + 5 + (f % 2 ? 12 : -12)}" cy="${cy * 10 + 5 + (f > 1 ? 12 : -12)}" r="7.5" fill="#0b0718" stroke="${COLOR[k]}" stroke-width="1" stroke-dasharray="2.5 2"/>`).join('');
-    return `<g opacity="${j < 0 ? .3 : 1}"><rect x="${x}" y="${y}" width="78" height="78" rx="12" fill="${COLOR[k]}"/><rect x="${x + 4}" y="${y + 4}" width="70" height="70" rx="9" fill="#1b1036"/>${puestos}${j < 0 ? '' : `<text class="dueno" x="${cx * 10 + 5}" y="${cy * 10 + 7}" style="fill:${COLOR[k]}">${nombres[j]}</text>`}</g>`;
+  // Un brillo por color: lo usan las cárceles y las fichas.
+  const brillos = COLOR.map((c, k) => `<radialGradient id="pq${k}" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="${OSCURO[k]}"/></radialGradient>`).join('');
+  const carceles = CARCELES.map((_, k) => {
+    const [x, y] = carcelEn(k);
+    const puestos = [0, 1, 2, 3].map(f => `<circle cx="${x + (f % 2 ? 12 : -12)}" cy="${y + (f > 1 ? 12 : -12)}" r="7" fill="${COLOR[k]}" opacity=".45" stroke="${OSCURO[k]}" stroke-width="1"/>`).join('');
+    return `<g opacity="${sillas.includes(k) ? 1 : .4}"><rect x="${x - 39.5}" y="${y - 39.5}" width="79" height="79" rx="5" fill="url(#pq${k})"/><circle cx="${x}" cy="${y}" r="31" fill="#fffdf6" stroke="${OSCURO[k]}" stroke-width="2.5"/>${puestos}</g>`;
   }).join('');
   const camino = RECORRIDO.map((xy, c) => {
-    const k = Math.floor(c / 17), salida = c % 17 === 5, [x, y] = centro(xy);
-    return celda(xy, salida ? COLOR[k] : '#fbf7ee') + (salida ? `<circle cx="${x}" cy="${y}" r="3" fill="none" stroke="#141024" stroke-width="1.2"/>`
-      : P.segura(c) ? `<path d="${ESTRELLA}" transform="translate(${x} ${y})" fill="#8c81b5"/>` : '');
+    const k = Math.floor(c / 17), salida = c % 17 === 5, segura = P.segura(c), [x, y] = centro(xy);
+    const vertical = medida(xy[0]) === ANCHO;
+    // El número va pegado a un borde, para que la ficha no lo tape.
+    const num = `<text class="num" x="${vertical ? inicio(xy[0]) + 4.5 : x}" y="${vertical ? y + 1.7 : inicio(xy[1]) + 5.5}" style="fill:${salida ? '#fff' : '#8a849c'}">${c || P.VUELTA}</text>`;
+    return celda(xy, salida ? COLOR[k] : segura ? '#c9c5d6' : '#fffdf6') + (segura && !salida ? `<path d="${ESTRELLA}" transform="translate(${x} ${y}) scale(1.2)" fill="#6b6480"/>` : '') + num;
   }).join('');
-  const cielos = [0, 1, 2, 3].map(k => Array.from({ length: 8 }, (_, i) => celda(girar([9, 17 - i], k), COLOR[k])).join('')).join('');
-  // Un triángulo por silla, mirando hacia su cielo.
-  const meta = [[0, '87,103 103,103'], [1, '103,103 103,87'], [2, '103,87 87,87'], [3, '87,87 87,103']]
-    .map(([k, borde]) => `<polygon points="95,95 ${borde}" fill="${COLOR[k]}" stroke="#141024" stroke-width=".8"/>`).join('');
-  return `<rect x="1" y="1" width="188" height="188" rx="9" fill="#2a1a52"/>${carceles}${camino}${cielos}${meta}`;
+  // Siete casillas de cielo en el brazo; la octava es la franja de afuera del triángulo.
+  const cielos = [0, 1, 2, 3].map(k => Array.from({ length: 7 }, (_, i) => celda(girar([9, 17 - i], k), COLOR[k])).join('')).join('');
+  const a = CARCEL, b = LADO - CARCEL;
+  const meta = [[0, [a, b], [b, b]], [1, [b, b], [b, a]], [2, [b, a], [a, a]], [3, [a, a], [a, b]]]
+    .map(([k, p, q]) => {
+      const franja = [p, q].map(([x, y]) => [x + (MEDIO - x) * .35, y + (MEDIO - y) * .35]);
+      return `<polygon points="${MEDIO},${MEDIO} ${p} ${q}" fill="${COLOR[k]}" stroke="#fff" stroke-width="1"/><line x1="${franja[0][0]}" y1="${franja[0][1]}" x2="${franja[1][0]}" y2="${franja[1][1]}" stroke="#fff" stroke-width="1" opacity=".8"/>`;
+    }).join('');
+  return `<defs>${brillos}<linearGradient id="pqmarco" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaa877"/><stop offset=".5" stop-color="#c9774a"/><stop offset="1" stop-color="#8d4a2a"/></linearGradient></defs>
+    <rect x="-7" y="-7" width="${LADO + 14}" height="${LADO + 14}" rx="10" fill="url(#pqmarco)"/><rect x="-1" y="-1" width="${LADO + 2}" height="${LADO + 2}" rx="3" fill="#6d3820"/>${carceles}${camino}${cielos}${meta}`;
 }
 
-// Una ficha con forma de peón, centrada en (0, 0).
-const peon = (color, num) => `<ellipse cy="4.6" rx="5.6" ry="2.1" fill="#0007"/><circle r="5.4" fill="${color}" stroke="#141024" stroke-width="1"/><circle r="3.5" fill="#fff"/><ellipse cx="-1.8" cy="-3.6" rx="1.8" ry=".8" fill="#fff9"/><text y="2.2">${num}</text>`;
+// Una ficha redonda y con volumen, centrada en (0, 0).
+const peon = (k, num) => `<ellipse cy="4.8" rx="5.8" ry="2.2" fill="#0006"/><circle r="5.8" fill="url(#pq${k})" stroke="#1a1030" stroke-width=".9"/><circle r="3.6" fill="#fff"/><text y="2.3">${num}</text>`;
 
-// Dónde queda cada ficha en el dibujo; las que comparten casilla se corren un poco.
+// Dónde queda cada ficha en el dibujo y de qué tamaño; las que comparten casilla se reparten a lo ancho.
 function sitios(fichas) {
-  const n = fichas.length, puestas = new Map();
+  const n = fichas.length, cuantas = new Map(), puestas = new Map();
+  const clave = (j, p) => (p < 0 || p === P.META ? null : String(lugar(n, j, p, 0)));
+  fichas.forEach((fs, j) => fs.forEach(p => { const c = clave(j, p); if (c) cuantas.set(c, (cuantas.get(c) ?? 0) + 1); }));
   return fichas.map((fs, j) => fs.map((p, f) => {
-    const [x, y] = lugar(n, j, p, f), clave = `${x},${y}`, ya = puestas.get(clave) ?? 0;
-    puestas.set(clave, ya + 1);
-    return [x * 10 + 5 + ya * 2.8, y * 10 + 5 - ya * 2.8];
+    const k = P.silla(n, j), lado = f % 2 ? 1 : -1, fila = f > 1 ? 1 : -1;
+    if (p === P.CARCEL) { const [x, y] = carcelEn(k); return [x + lado * 12, y + fila * 12, 1.15]; }
+    if (p === P.META) { const [x, y] = vuelta([MEDIO + lado * 6, MEDIO + (f > 1 ? 19 : 10)], k); return [x, y, .9]; }
+    const xy = lugar(n, j, p, f), c = clave(j, p), total = cuantas.get(c), i = puestas.get(c) ?? 0;
+    puestas.set(c, i + 1);
+    const [x, y] = centro(xy), vertical = medida(xy[0]) === ANCHO;
+    if (total === 1) return [x, y, 1.3];
+    if (total === 2) return vertical ? [x + (i ? 5.8 : -5.8), y, 1] : [x, y + (i ? 5.8 : -5.8), 1];
+    // Tres o más: en dos filas.
+    const dx = i % 2 ? 1 : -1, dy = Math.floor(i / 2) % 2 ? 1 : -1;
+    return [x + dx * (vertical ? 5.5 : 3.6) + Math.floor(i / 4) * 2, y + dy * (vertical ? 3.6 : 6), .8];
   }));
 }
 
-function tablero(v, colorDe, activas, nombres) {
+// El globo sobre la ficha escogida, con lo que se puede correr.
+function globo([x, y], f, opciones) {
+  const ancho = opciones.length * 25 + 5, gx = Math.min(Math.max(x - ancho / 2, -4), LADO + 4 - ancho);
+  const abajo = y < 55, gy = abajo ? y + 16 : y - 46, punta = abajo ? gy + 1 : gy + 29;
+  return `<g class="globo"><path d="M${x - 5} ${punta} ${x} ${punta + (abajo ? -8 : 8)} ${x + 5} ${punta}Z" fill="#fff"/><rect x="${gx}" y="${gy}" width="${ancho}" height="30" rx="5" fill="#2a1a52" stroke="#fff" stroke-width="1.5"/>${opciones.map((o, i) => `<g data-d="${o.d}" data-mueve="${f}" role="button" aria-label="Correr ${o.paso}"><rect x="${gx + 5 + i * 25}" y="${gy + 5}" width="20" height="20" rx="4" fill="#ffe14d"/><text x="${gx + 15 + i * 25}" y="${gy + 20}">${o.paso}</text></g>`).join('')}</g>`;
+}
+
+function tablero(v, activas, escogida, opciones) {
+  const n = v.fichas.length;
   const donde = sitios(v.fichas);
-  const fichas = donde.flatMap((fs, j) => fs.map(([x, y], f) => {
+  const fichas = donde.flatMap((fs, j) => fs.map(([x, y, t], f) => {
     const viva = j === v.turno && activas.includes(f);
-    return { viva, svg: `<g transform="translate(${x} ${y})" ${viva ? `data-f="${f}" class="viva"` : ''}><g data-peon="${j}-${f}">${viva ? '<circle r="9" fill="transparent"/><circle class="aro" r="7.4"/>' : ''}${peon(colorDe(j), f + 1)}</g></g>` };
+    return { viva, y, svg: `<g transform="translate(${x} ${y})" ${viva ? `data-f="${f}" class="viva"` : ''}><g data-peon="${j}-${f}"><g transform="scale(${t})">${viva ? '<circle r="9" fill="transparent"/><circle class="aro" r="7.8"/>' : ''}<g class="pin">${peon(P.silla(n, j), f + 1)}</g></g></g></g>` };
   }));
-  // Las que se pueden mover van encima.
-  return `<svg class="tablero" viewBox="0 0 190 190" role="img" aria-label="Tablero de parqués">${fondoTablero(v.fichas.length, nombres)}${fichas.sort((a, b) => a.viva - b.viva).map(x => x.svg).join('')}</svg>`;
+  // Las de abajo tapan a las de arriba, y las que se pueden mover van encima de todas.
+  return `<svg class="tablero" viewBox="-7 -7 ${LADO + 14} ${LADO + 14}" role="img" aria-label="Tablero de parqués">${fondoTablero(n)}${fichas.sort((a, b) => a.viva - b.viva || a.y - b.y).map(x => x.svg).join('')}${escogida === null ? '' : globo(donde[v.turno][escogida], escogida, opciones)}</svg>`;
 }
 
 // Las casillas por las que pasa una ficha, para que camine en vez de saltar.
@@ -78,12 +113,13 @@ function camino(n, j, f, antes, ahora) {
 }
 
 function animar(nodo, previas, v) {
-  const n = v.fichas.length, final = sitios(v.fichas), inicio = sitios(previas);
+  const n = v.fichas.length, final = sitios(v.fichas), desde = sitios(previas);
   v.fichas.forEach((fs, j) => fs.forEach((p, f) => {
     const antes = previas[j][f];
     if (p === antes) return;
     const ruta = camino(n, j, f, antes, p);
-    const puntos = ruta.map((q, i) => (i === 0 ? inicio[j][f] : i === ruta.length - 1 ? final[j][f] : centro(lugar(n, j, q, f))));
+    const paso = q => { const [x, y] = centro(lugar(n, j, q, f)); return [x, y]; };
+    const puntos = ruta.map((q, i) => (i === 0 ? desde[j][f] : i === ruta.length - 1 ? final[j][f] : paso(q)));
     const [fx, fy] = final[j][f];
     const volver = p === P.CARCEL; // la comida espera a que llegue la otra
     nodo.querySelector(`[data-peon="${j}-${f}"]`)?.animate(puntos.map(([x, y]) => ({ transform: `translate(${x - fx}px, ${y - fy}px)` })),
@@ -94,7 +130,7 @@ function animar(nodo, previas, v) {
 const TIROS = ['salio', 'nada', 'sinMover', 'lanzo', 'premio'];
 
 export function crearParques(nodo, { nombres, hacer, sonido, vibrar, esc }) {
-  let v = null, visto = '', dado = 0, previas = null;
+  let v = null, visto = '', escogida = null, previas = null;
   const colorDe = j => COLOR[P.silla(nombres.length, j)];
   const quien = j => (j === v.yo ? 'Tú' : esc(nombres[j]));
 
@@ -121,34 +157,54 @@ export function crearParques(nodo, { nombres, hacer, sonido, vibrar, esc }) {
     const meToca = !fin && v.turno === v.yo;
     const titulo = fin ? (v.ganador === v.yo ? '¡Ganaste!' : `Ganó ${esc(nombres[v.ganador])}`)
       : meToca ? 'Tu turno' : `Turno de ${esc(nombres[v.turno])}`;
-    // Se escoge un dado; si ese no sirve, pasa al otro.
-    if (v.movimientos.length && !v.movimientos.some(m => m.d === dado)) dado = v.movimientos[0].d;
     const premio = meToca && v.etapa === 'premio';
     const activas = premio ? v.fichas[v.yo].flatMap((p, f) => (p >= 0 && p < P.META ? [f] : []))
-      : v.movimientos.filter(m => m.d === dado).map(m => m.f);
-    const donde = p => (p === P.CARCEL ? 'cárcel' : p === P.META ? 'coronada' : p > 63 ? `cielo, a ${P.META - p}` : `a ${P.META - p}`);
+      : meToca ? [...new Set(v.movimientos.map(m => m.f))] : [];
+    if (!meToca || v.etapa !== 'mover' || !activas.includes(escogida)) escogida = null;
+    // Lo que puede correr la escogida; si los dos dados valen igual, se muestra una sola vez.
+    const opciones = v.movimientos.filter(m => m.f === escogida).map(m => ({ d: m.d, paso: v.dados[m.d] }))
+      .filter((o, i, todas) => todas.findIndex(x => x.paso === o.paso) === i);
+    // Cada jugador tiene su puesto junto a su cárcel, y los dados salen ahí.
+    const puesto = silla => {
+      const j = nombres.findIndex((_, i) => P.silla(nombres.length, i) === silla);
+      if (j < 0) return '<div></div>';
+      const toca = !fin && v.turno === j, tiro = !toca && v.noticia?.j === j && v.noticia.dados;
+      const k = v.fichas[j].filter(p => p === P.META).length;
+      let dados = '';
+      if (toca && meToca && v.etapa === 'lanzar') {
+        dados = `<button class="dados lanzar" data-e="lanzar" aria-label="Lanzar los dados">${[0, 1].map(d => dibujarDado(v.dados?.[d] ?? 5 + d)).join('')}<small>¡Lanza!</small></button>`;
+      } else if (toca && v.dados && v.etapa !== 'lanzar') {
+        // Los dados ya usados se ven apagados.
+        dados = `<div class="dados">${v.dados.map((d, i) => (v.usados[i] ? `<span class="usado">${dibujarDado(d)}</span>` : dibujarDado(d))).join('')}</div>`;
+      } else if (tiro) {
+        dados = `<div class="dados pasado">${tiro.map(dibujarDado).join('')}</div>`;
+      }
+      return `<div class="puesto ${toca ? 'toca' : ''} ${silla === 0 || silla === 1 ? 'derecha' : ''}" style="--c:${COLOR[silla]}">
+        <span aria-label="${esc(nombres[j])}: ${k} de 4 coronadas"><b>${esc(nombres[j])}</b><i>${[0, 1, 2, 3].map(i => `<u class="${i < k ? 'llena' : ''}"></u>`).join('')}</i></span>${dados}</div>`;
+    };
     nodo.innerHTML = `<div class="espantada parques">
       <h2 role="status" style="color:${fin ? colorDe(v.ganador) : colorDe(v.turno)}">${titulo}</h2>
-      <p class="jugadores">${nombres.map((n, j) => { const k = v.fichas[j].filter(p => p === P.META).length; return `<span class="${!fin && v.turno === j ? 'toca' : ''}" style="--c:${colorDe(j)}" aria-label="${esc(n)}: ${k} de 4 coronadas"><b>${esc(n)}</b><i>${[0, 1, 2, 3].map(i => `<u class="${i < k ? 'llena' : ''}"></u>`).join('')}</i></span>`; }).join('')}</p>
       <p class="aviso">${noticia()}</p>
-      ${tablero(v, colorDe, activas, nombres.map(esc))}
-      <div class="fila dados">
-        ${[0, 1].map(d => `<button data-d="${d}" aria-pressed="${v.etapa === 'mover' && d === dado}" aria-label="Dado ${v.dados?.[d] ?? ''}" ${v.movimientos.some(m => m.d === d) ? '' : 'disabled'}>${dibujarDado(v.dados?.[d] ?? 1)}</button>`).join('')}
-        <button class="principal" data-e="lanzar" ${meToca && v.etapa === 'lanzar' ? '' : 'disabled'}>Lanzar</button>
-      </div>
-      ${premio ? '<p class="nota">Tres pares: escoge la ficha que corona.</p>' : ''}
-      ${meToca && activas.length ? `<div class="fila">${activas.map(f => `<button data-f="${f}">Ficha ${f + 1}<br><small>${donde(v.fichas[v.yo][f])}</small></button>`).join('')}</div>` : ''}
+      <div class="puestos">${puesto(2)}${puesto(1)}</div>
+      ${tablero(v, activas, escogida, opciones)}
+      <div class="puestos">${puesto(3)}${puesto(0)}</div>
+      ${premio ? '<p class="nota">Tres pares: toca la ficha que corona.</p>' : meToca && v.etapa === 'mover' ? '<p class="nota">Toca una ficha y escoge cuánto correr.</p>' : ''}
       ${fin ? '<button class="principal" data-e="revancha">Revancha</button>' : ''}
     </div>`;
   }
 
   function tocar(ev) {
+    if (!v) return;
     const b = ev.target.closest('[data-e], [data-d], [data-f]');
-    if (!b || !v) return;
-    const { e, d, f } = b.dataset;
+    // Tocar en otra parte cierra el globo.
+    if (!b) { if (escogida !== null) { escogida = null; pintar(); } return; }
+    const { e, d, f, mueve } = b.dataset;
     if (e) return hacer({ a: e });
-    if (d !== undefined) { dado = Number(d); sonido('toque'); return pintar(); }
-    hacer(v.etapa === 'premio' ? { a: 'premio', f: Number(f) } : { a: 'mover', f: Number(f), d: dado });
+    if (d !== undefined) { escogida = null; return hacer({ a: 'mover', f: Number(mueve), d: Number(d) }); }
+    if (v.etapa === 'premio') return hacer({ a: 'premio', f: Number(f) });
+    escogida = escogida === Number(f) ? null : Number(f);
+    sonido('toque');
+    pintar();
   }
   nodo.addEventListener('click', tocar);
 
@@ -165,7 +221,7 @@ export function crearParques(nodo, { nombres, hacer, sonido, vibrar, esc }) {
       pintar();
       if (nuevaJugada && previas) animar(nodo, previas, v);
       if (nuevaJugada && TIROS.includes(v.noticia.que)) {
-        nodo.querySelectorAll('.dados button[data-d] svg').forEach((d, i) => d.animate(
+        nodo.querySelectorAll('.dados svg').forEach((d, i) => d.animate(
           [{ transform: 'rotate(0) scale(.6)' }, { transform: `rotate(${i ? -360 : 360}deg) scale(1.15)`, offset: .75 }, { transform: `rotate(${i ? -360 : 360}deg) scale(1)` }], 450));
       }
       previas = v.fichas;
